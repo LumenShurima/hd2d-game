@@ -25,7 +25,7 @@ const Avatar=(()=>{
   const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x)), round=Math.round;
   let layers,palettes,colors,bytes;
   async function load(){
-    const response=await fetch('assets/lpc.bin?v=505d947');
+    const response=await fetch('assets/lpc.bin?v=505d947-2');
     if(!response.ok) throw Error('LPC '+response.status);
     const stream=response.body.pipeThrough(new DecompressionStream('gzip'));
     const data=new Uint8Array(await new Response(stream).arrayBuffer());
@@ -109,7 +109,19 @@ const Avatar=(()=>{
     const tail='back'+p.hair;
     if(visible('hair'))paint(tail,hair,0,0,hairWarp);
     paint('body'+body,silhouette?grayMap:flesh);
-    if(visible('outfit')){
+    if(visible('outfit') && p.outfit===null){
+      const linen=palette('cloth','slate');
+      paint('briefs'+body,linen);
+      if(p.body){
+        // Trim the tank at the ribcage, following the hem as the torso moves.
+        const top=source('undervest');
+        const hem=(top.findLastIndex(v=>v!==0)>>6)-4;
+        const seam=ramp('cloth','slate')[1];
+        for(let i=0;i<(hem+1)*64;i++){
+          if(top[i])pixels[i]=(i>>6)===hem?seam:linen[top[i]];
+        }
+      }
+    }else if(visible('outfit')){
       paint('pants'+body, palette('cloth',p.legColor));
       paint('boots'+body,palette('cloth',p.bootColor),0,0,y=>[round(62+(y-62)/(1+p.boot*.19)),1]);
       const under=p.outfit===2||p.outfit===4?'mail':p.outfit===3?'short':'shirt';

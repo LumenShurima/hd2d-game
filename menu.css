@@ -44,7 +44,11 @@
 #bar h2{font:bold 23px var(--serif);margin:0}
 #menu #shuffle,#menu #erase{width:44px;height:44px;color:var(--gold);display:grid;place-items:center}
 #menu :is(#shuffle,#erase) svg{width:24px}
-.name{gap:16px;font-size:14px;color:#ffe7b9}
+.name{gap:10px;font-size:14px;color:#ffe7b9}
+#gender{display:flex;flex:none;background:#071f24;border:1px solid #dec58761;border-radius:6px;padding:2px}
+#menu #gender button{width:clamp(48px,6vw,65px);height:38px;color:#c9d9d5;border-radius:4px}
+#menu #gender [aria-pressed=true]{color:#142c30;background:#e6c180;font-weight:bold}
+@media(orientation:landscape) and (max-height:550px){#menu #gender button{height:31px}}
 #nickname{flex:1;min-width:0;background:#041d23aa;border:1px solid #dec58761;border-radius:6px;padding:11px 14px;user-select:text;-webkit-user-select:text}
 #menu #nickname{font-size:16px;color:white}
 #nickname::placeholder{color:#a0b3b2}
@@ -155,7 +159,6 @@
   #menu #subtabs button{font-size:13px;min-height:30px}
   #subtabs{padding:2px}
   .adjust{padding:4px 0}
-  #editor:has(.adjust) .name{display:none}
 }
 @media(max-height:365px) and (orientation:landscape){
   #editor{overflow:auto}

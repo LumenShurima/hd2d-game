@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#102b30">
 <title>햇살 숲길</title>
-<link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="menu.css?v=lpc1">
+<link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="menu.css?v=lpc2">
 <body><div id="world" hidden>
 <canvas id="worldView" aria-label="햇살 숲길에서 모험가를 움직여 보세요"></canvas>
 <header><svg width="32" height="40" viewBox="0 0 32 40" fill="none" stroke="currentColor"><path d="M16 1 31 20 16 39 1 20Z M16 9V31 M9 20L16 26 23 20 M11 15L16 20 21 15" stroke-width="1.7"/><path fill="currentColor" d="M16 7 13 12 16 16 19 12Z"/></svg>햇살 숲길</header>
@@ -44,7 +44,13 @@
     <div id="bar"><button id="back" aria-label="캐릭터 선택으로 돌아가기">‹</button><h2 id="editTitle"></h2>
       <button id="shuffle" aria-label="외모 무작위 설정" title="외모 무작위 설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="3" transform="rotate(15 12 12)"/><path stroke-linecap="round" stroke-width="2.8" d="M9 7h.01M12 12h.01M15 17h.01"/></svg></button>
     </div>
-    <label class="name">이름<input id="nickname" autocomplete="off" maxlength="12" placeholder="이름 입력 (최대 12자)"></label>
+    <div class="name">
+      <label for="nickname">이름</label>
+      <input id="nickname" autocomplete="off" maxlength="12" placeholder="최대 12자">
+      <div id="gender" role="group" aria-label="성별">
+        <button aria-pressed="true">남성</button><button aria-pressed="false">여성</button>
+      </div>
+    </div>
     <nav id="tabs" aria-label="외모 설정"></nav>
     <nav id="subtabs" aria-label="세부 조절"></nav>
     <div id="options"></div>
@@ -56,6 +62,6 @@
   <div id="notice" role="alert" hidden></div>
   <dialog id="confirm"><h2 id="question"></h2><p id="warning"></p><div><button id="no">취소</button><button id="yes" class="primary">확인</button></div></dialog>
 </main>
-<script src="three.min.js?v=dots1"></script><script src="avatar.js?v=lpc1"></script><script src="game.js?v=lpc1"></script><script src="stage.js?v=lpc1"></script><script src="menu.js?v=lpc1"></script>
+<script src="three.min.js?v=dots1"></script><script src="avatar.js?v=lpc2"></script><script src="game.js?v=lpc1"></script><script src="stage.js?v=lpc1"></script><script src="menu.js?v=lpc2"></script>
 
 </body></html>

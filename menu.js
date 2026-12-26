@@ -10,7 +10,7 @@
   const fields={
     skin:['피부색'],face:['얼굴형','기본 A','기본 B','둥근형','긴 얼굴','작은 A','작은 B'],
     earStyle:['귀 모양','기본','요정 귀','넓은 귀'],nose:['코','기본','둥근 코'],glasses:['안경','없음','둥근 안경'],
-    body:['기본 체형','체형 A','체형 B'],scarf:['목도리','없음','착용'],
+    body:['성별','남성','여성'],scarf:['목도리','없음','착용'],
     detail:['볼 장식','없음','홍조','주근깨'],mouth:['입 모양','기본','미소','놀람'],
     hair:['헤어스타일','샤기컷','단발','긴 머리','포니테일','양 갈래','가르마','민머리','헝클어진','뾰족머리','곱슬','땋은 머리','웨이브','긴 샤기','픽시컷','아이돌','앞머리'],hairColor:['머리색'],
     eyes:['눈매','기본','화난 눈','슬픈 눈','나른한','놀란 눈','웃는 눈','날카로운','빛나는 눈'],
@@ -33,7 +33,7 @@
       '눈썹':['browY','browGap','browWidth','browWeight','browTilt','browArch']
     },
     '체형':{
-      '비율':['height','build','neck','torso'],'기본형':['body'],
+      '비율':['height','build','neck','torso'],
       '상체':['shoulders','waist','armLength','armWidth','hand'],
       '하체':['legLength','legWidth','legGap']
     },
@@ -41,7 +41,8 @@
   };
   const maximum={height:3,build:2};
   const base={name:'',skin:'#f9d5ba',face:0,detail:0,mouth:0,hair:0,hairColor:'#31313e',
-    eyes:0,iris:'#5686ae',brows:4,outfit:1,clothes:'#e5e6c7',...Avatar.defaults};
+    eyes:0,iris:'#5686ae',brows:4,outfit:null,clothes:'#e5e6c7',...Avatar.defaults,scarf:0};
+  const equipment=new Set(Object.values(sections['의상']).flat());
   let currentGroup;
   const activeFields=()=>sections[section][currentGroup];
   const menu=el('menu'), editor=el('editor'), name=el('nickname'), popup=el('confirm');
@@ -61,6 +62,8 @@
     for(const [k,options] of Object.entries(fields)){
       if(!(k in p) && k in Avatar.defaults) p[k]=Avatar.defaults[k];
       const value=p[k];
+      // New characters start unequipped. Numeric IDs belong to existing outfits.
+      if(k==='outfit' && value===null) continue;
       if(palettes[k]){
         if(!/^#[0-9a-f]{6}$/i.test(value)) throw Error('Invalid color');
       }else{
@@ -161,6 +164,8 @@
     draft={...(p||base)};
     index=i;
     name.value=draft.name;
+    syncGender();
+    outfitTab.hidden=draft.outfit===null;
     el('erase').hidden=!p;
     el('home').hidden=true;
     editor.hidden=el('model').hidden=el('motion').hidden=false;
@@ -181,7 +186,18 @@
   el('turnLeft').onclick=()=>{direction=(direction+3)%4;preview();};
   el('turnRight').onclick=()=>{direction=(direction+1)%4;preview();};
   name.oninput=()=>draft.name=name.value;
-  for(const title of Object.keys(sections)) button(el('tabs'),title,()=>show(title));
+  function syncGender(){
+    [...el('gender').children].forEach((b,i)=>b.setAttribute('aria-pressed',draft.body===i));
+  }
+  [...el('gender').children].forEach((b,i)=>b.onclick=()=>{
+    if(draft.body===i) return;
+    if(draft.face===draft.body || draft.face===draft.body+4) draft.face+=i-draft.body;
+    draft.body=i;
+    syncGender();
+    refresh();
+  });
+  const tabs=Object.keys(sections).map(title=>button(el('tabs'),title,()=>show(title)));
+  const outfitTab=tabs.find(tab=>tab.textContent==='의상');
   function show(title,groupName=Object.keys(sections[title])[0]){
     currentGroup=groupName;
     section=title;
@@ -249,7 +265,7 @@
         if(!palettes[k]){
           b.querySelector('canvas')?.remove();
           // Uniform gray anatomy keeps other edits out of the comparison.
-          const sample={...base,body:draft.body,[k]:i,hairColor:draft.hairColor,iris:draft.iris,clothes:draft.clothes,
+          const sample={...base,body:draft.body,face:draft.body,outfit:draft.outfit,[k]:i,hairColor:draft.hairColor,iris:draft.iris,clothes:draft.clothes,
             legColor:draft.legColor,bootColor:draft.bootColor,scarfColor:draft.scarfColor};
           b.prepend(image(sample,k));
         }
@@ -355,6 +371,7 @@
     skeleton(false);
     const random=n=>Math.floor(Math.random()*n);
     for(const [k,vals] of Object.entries(fields)){
+      if(k==='body' || (draft.outfit===null && equipment.has(k))) continue;
       draft[k]=palettes[k] ? palettes[k][random(palettes[k].length)] :
         random(vals.length-1);
     }
