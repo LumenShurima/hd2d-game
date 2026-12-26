@@ -90,7 +90,7 @@ async function start(){
       const map = await loader.loadAsync('assets/'+name+'.png');
       map.colorSpace = THREE.SRGBColorSpace;
       map.magFilter = THREE.NearestFilter;
-      map.minFilter = THREE.NearestMipmapLinearFilter;
+      map.minFilter = THREE.NearestFilter;
       return map;
     })
   );
@@ -154,8 +154,8 @@ async function start(){
   hero.generateMipmaps=false;
   hero.repeat.set(1/8,1/16);
   const player = new THREE.Sprite(new THREE.SpriteMaterial({map:hero,transparent:false,alphaTest:.5}));
-  player.center.set(.5,5/64);
-  player.scale.setScalar(1.38);
+  player.center.set(.5,2/48);
+  player.scale.set(.92,1.38,1);
   scene.add(player);
   const contact = shadow(0,0,.4,.24);
   const dust = new THREE.BufferGeometry();

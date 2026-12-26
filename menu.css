@@ -87,7 +87,7 @@
   .slot{min-height:clamp(70px,10dvh,100px)}
   #storage{margin-top:15px}
   #stage{right:0;bottom:calc(100% - var(--preview))}
-  #menu:has(#editor:not([hidden])) #landscape{bottom:calc(100% - var(--preview));background:url(assets/menu.png) 30% 68%/cover}
+
   #editor{width:100%;top:var(--preview);padding:6px 15px max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line);border-left:0;gap:7px}
   #model{bottom:12%}
   #motion{bottom:2%;padding:2px}
@@ -135,3 +135,53 @@
 #menu #model[hidden]~#base{display:none}
 @media(max-height:450px) and (orientation:landscape){#menu #base{top:8px;left:calc(max(env(safe-area-inset-left),8px) + 52px)}}
 @media(orientation:portrait){#menu #base{top:max(6px,env(safe-area-inset-top));left:auto;right:10px;height:35px;padding:0 10px;font-size:12px}#menu #zoom{top:max(6px,env(safe-area-inset-top));left:10px;width:36px;height:36px}}
+#subtabs{display:flex;flex:none;gap:4px;background:#031c2399;border-radius:8px;padding:4px}
+#menu #subtabs button{flex:1;font-size:14px;min-height:34px;white-space:nowrap;border-radius:5px}
+#menu #subtabs [aria-pressed=true]{background:#336060;color:#ffdf97;box-shadow:inset 0 0 0 1px #e3c98b88}
+.adjustTools,.adjust{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.adjustTools{font-size:14px;color:#f9d68f;margin:0 0 4px}
+#menu .adjustTools button{font-size:13px;color:#d9e5df;padding:9px 0}
+.adjust{padding:8px 0;border-top:1px solid #9abeb626;font-size:14px}
+#menu .value{min-width:62px;padding:6px 8px;border-radius:5px;font-size:13px;background:#0b2125;color:#fbd489;font-variant-numeric:tabular-nums}
+#menu .value:disabled{opacity:.65;cursor:default}
+.adjust small{width:100%;color:#b7ceca;margin:8px 0}
+.adjust .range{width:100%;gap:9px;margin:2px 0 0}
+#menu .range input{margin:0;height:42px;touch-action:pan-y;cursor:pointer}
+#menu .range button{width:38px;height:38px;border-radius:50%;font:20px/1 system-ui;color:#f7d894;background:#254749;border:1px solid #c3d1b94d}
+#menu .choices canvas{max-width:88px;border-radius:5px}
+#menu .choices button:has(canvas){overflow:hidden;padding:6px 3px}
+#menu :is(#option-brows,#option-detail,#option-mouth) canvas{max-width:92px}
+@media(max-height:650px){
+  #menu #subtabs button{font-size:13px;min-height:30px}
+  #subtabs{padding:2px}
+  .adjust{padding:4px 0}
+  #editor:has(.adjust) .name{display:none}
+}
+@media(max-height:365px) and (orientation:landscape){
+  #editor{overflow:auto}
+  #options{min-height:110px}
+}
+
+.adjustTools canvas{width:76px;height:50px;object-fit:contain;image-rendering:pixelated}
+.adjustTools span{margin:0 auto 0 10px}
+@media(max-width:360px),(max-height:450px){
+  .adjustTools canvas{width:56px;height:36px}
+  .adjustTools span{font-size:13px;margin-left:5px}
+  #menu .adjustTools button{font-size:12px}
+}
+
+#menu:has(#editor:not([hidden])) #landscape,#menu:has(#home:not([hidden])) #stage{display:none}
+#diorama{position:absolute;inset:0;width:100%;height:100%;display:block}
+#model{bottom:50%;transform:translate(-50%,50%);width:min(82%,50dvh);justify-content:space-between}
+#model:before{display:none}
+#portrait{width:0;height:0}
+#menu #model button{flex-shrink:0}
+#editor{background:#142c30;box-shadow:-4px 0 0 #091e23;border-color:#a78a54}
+#menu #editor .primary,#menu #editor .choices button[aria-pressed=true]:not([style]){background:#e6c180}
+#stage #motion [aria-pressed=true]{background:#e6c180}
+#menu #tabs [aria-pressed=true]{background:#254348}
+#menu .choices canvas{image-rendering:pixelated}
+@media(orientation:landscape),(min-aspect-ratio:4/5) and (min-width:781px){
+  #stage{right:var(--pane)}
+}
+@media(orientation:portrait){#model{width:min(75%,28dvh)}}
