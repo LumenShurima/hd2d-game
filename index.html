@@ -4,14 +4,55 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#102b30">
 <title>햇살 숲길</title>
-<link rel="stylesheet" href="style.css">
-<body>
-<canvas aria-label="햇살 숲길에서 모험가를 움직여 보세요"></canvas>
+<link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="menu.css?v=1">
+<body><div id="world" hidden>
+<canvas id="worldView" aria-label="햇살 숲길에서 모험가를 움직여 보세요"></canvas>
 <header><svg width="32" height="40" viewBox="0 0 32 40" fill="none" stroke="currentColor"><path d="M16 1 31 20 16 39 1 20Z M16 9V31 M9 20L16 26 23 20 M11 15L16 20 21 15" stroke-width="1.7"/><path fill="currentColor" d="M16 7 13 12 16 16 19 12Z"/></svg>햇살 숲길</header>
 <button id="pause" aria-label="일시 정지"><svg viewBox="0 0 24 24"><path d="M7 5v14M17 5v14" stroke="currentColor" stroke-width="4"/></svg></button>
 <div id="stick" role="group" aria-label="이동 조이스틱"><div id="knob"></div></div>
 <div id="tips"><kbd>W A S D</kbd> 이동　 <kbd>Shift</kbd> 달리기</div>
 <button id="dash" aria-label="달리기"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="26" cy="7" r="3" fill="currentColor" stroke="none"/><path d="m10 17 6-6 8 3 4 6 7-3M23 15l-6 9 9 3-3 9M17 24l-6 7H4M4 21h6"/></svg></button>
-<dialog><h2>일시 정지</h2><p>조이스틱을 살짝 밀면 걷고<br>끝까지 밀면 달립니다.</p><p>방향키 또는 WASD로 이동<br>Shift를 누른 채 이동하면 달리기</p><button id="resume">계속하기</button></dialog>
-<script src="three.min.js"></script><script src="game.js?v=three1"></script>
+<dialog id="pauseMenu"><h2>일시 정지</h2><p>조이스틱을 살짝 밀면 걷고<br>끝까지 밀면 달립니다.</p><p>방향키 또는 WASD로 이동<br>Shift를 누른 채 이동하면 달리기</p><button id="resume">계속하기</button><button id="leave">캐릭터 선택</button></dialog></div>
+<main id="menu">
+  <div id="landscape" aria-hidden="true"></div>
+  <div id="stage">
+    <div id="model" hidden>
+      <button id="turnLeft" aria-label="왼쪽으로 회전">‹</button>
+      <canvas id="portrait" width="128" height="128" aria-label="캐릭터 미리보기"></canvas>
+      <button id="turnRight" aria-label="오른쪽으로 회전">›</button>
+    </div>
+    <button id="base" aria-pressed="false">기본 골격</button>
+    <button id="zoom" aria-label="얼굴 확대" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22 M7 10H13"/><path id="vertical" d="M10 7V13"/></svg></button>
+    <div id="motion" hidden><button aria-pressed="true">대기</button><button>걷기</button><button>달리기</button></div>
+  </div>
+  <section id="home">
+    <div class="logo">
+      <svg viewBox="0 0 200 50" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M5 40H195 M42 45H158 M79 40a21 21 0 0 1 42 0M100 2V15 M65 40H53 M135 40H147 M70 10L81 22 M130 10L119 22 M84 5L90 17 M116 5L110 17 M60 24L76 30 M140 24L124 30"/>
+        <path fill="currentColor" d="M100 23 104 33 115 39H85L96 33Z"/>
+      </svg>
+      <h1>햇살 숲길</h1>
+      <div>SUNLIT TRAIL</div>
+    </div>
+    <h2 class="rule">캐릭터 선택</h2>
+    <div id="slots"></div>
+    <p id="storage"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 3H16L21 8V21H4Z M8 3V10H16V3 M8 21V14H17V21"/></svg>이 브라우저에만 저장됩니다</p>
+  </section>
+  <section id="editor" hidden>
+    <div id="bar"><button id="back" aria-label="캐릭터 선택으로 돌아가기">‹</button><h2 id="editTitle"></h2>
+      <button id="shuffle" aria-label="외모 무작위 설정" title="외모 무작위 설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="3" transform="rotate(15 12 12)"/><path stroke-linecap="round" stroke-width="2.8" d="M9 7h.01M12 12h.01M15 17h.01"/></svg></button>
+    </div>
+    <label class="name">이름<input id="nickname" autocomplete="off" maxlength="12" placeholder="이름 입력 (최대 12자)"></label>
+    <nav id="tabs" aria-label="외모 설정"></nav>
+    <div id="options"></div>
+    <div id="actions">
+      <button id="erase" aria-label="캐릭터 삭제" title="캐릭터 삭제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6H21 M9 6V3H15V6 M6 6L7 21H17L18 6 M10 10V17 M14 10V17"/></svg></button>
+      <button id="save">저장</button><button class="primary" id="enter">저장 후 입장　›</button>
+    </div>
+  </section>
+  <div id="notice" role="alert" hidden></div>
+  <dialog id="confirm"><h2 id="question"></h2><p id="warning"></p><div><button id="no">취소</button><button id="yes" class="primary">확인</button></div></dialog>
+</main>
+<script src="three.min.js?v=2"></script><script src="avatar.js?v=1"></script><script src="game.js?v=slots1"></script><script src="menu.js?v=1"></script>
+
 </body></html>

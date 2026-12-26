@@ -1,11 +1,11 @@
 *{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;overflow:hidden;background:#102b30;color:#fffae6;font:16px system-ui,sans-serif;--edge:clamp(16px,4vmin,40px);--left:calc(var(--edge) + env(safe-area-inset-left));--right:calc(var(--edge) + env(safe-area-inset-right));--top:calc(var(--edge) + env(safe-area-inset-top));--bottom:calc(var(--edge) + env(safe-area-inset-bottom));--pad:clamp(106px,19vmin,152px)}
-canvas,body:after{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#worldView,body:after{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated}
 body:after{content:"";pointer-events:none;background:linear-gradient(#00172266,transparent 23%,transparent 68%,#00192570)}
-header,button,#stick,#tips{position:fixed;z-index:1}
+header,#world button,#stick,#tips{position:fixed;z-index:1}
 header{top:var(--top);left:var(--left);display:flex;align-items:center;gap:11px;height:46px;font:bold clamp(18px,3vmin,26px) Batang,serif;letter-spacing:2px;text-shadow:0 2px 5px #112126}
 header svg{color:#ffda86;filter:drop-shadow(0 1px 3px #071e20)}
-button,#stick,#knob{display:grid;place-items:center;border-radius:50%;background:#0c283099;border:1.5px solid #fff5d898;color:inherit;box-shadow:0 3px 10px #00192750,inset 0 0 0 4px #10283155;cursor:pointer;padding:0}
+#world button,#stick,#knob{display:grid;place-items:center;border-radius:50%;background:#0c283099;border:1.5px solid #fff5d898;color:inherit;box-shadow:0 3px 10px #00192750,inset 0 0 0 4px #10283155;cursor:pointer;padding:0}
 #pause{top:var(--top);right:var(--right);width:46px;height:46px}
 #pause svg{width:21px}
 #stick{bottom:var(--bottom);left:var(--left);width:var(--pad);height:var(--pad);background:#112c364d}
@@ -19,6 +19,8 @@ kbd{display:inline-block;background:#142f37ab;padding:4px 8px;border:1px solid #
 @media(pointer:coarse),(max-width:700px){#tips{display:none}}
 dialog{background:#122d32f7;border:1px solid #e5bd78;border-radius:16px;color:#fff3d7;text-align:center;padding:16px 30px;line-height:1.6;max-height:94dvh;touch-action:pan-y}
 dialog::backdrop{background:#07162288}
-#resume{position:static;width:100%;border-radius:10px;background:#fbd789;color:#233538;padding:12px;font-weight:bold}
+#world #resume,#world #leave{position:static;width:100%;border-radius:10px;background:#fbd789;color:#233538;padding:12px;font-weight:bold}
 @media(max-height:420px){dialog p,dialog h2{margin:6px 0;font-size:15px}}
 
+
+#world #leave{background:#203e41;color:#ffe2a0;margin-top:8px}

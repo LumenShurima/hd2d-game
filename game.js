@@ -1,7 +1,7 @@
 'use strict';
 const el = id => document.getElementById(id);
-const canvas = document.querySelector('canvas');
-const panel = document.querySelector('dialog');
+const canvas = el('worldView');
+const panel = el('pauseMenu');
 const stick = el('stick'), dash = el('dash');
 const keys = new Set();
 let joystick = null, sprint = null, dx = 0, dy = 0;
@@ -46,14 +46,14 @@ el('resume').onclick = () => panel.close();
 window.onblur = reset;
 document.onvisibilitychange = reset;
 window.onkeydown = e => {
-  if(panel.open) return;
+  if(panel.open || el('world').hidden) return;
   if(e.code === 'Escape') {
     e.preventDefault();
     el('pause').click();
   } else keys.add(e.code);
 };
 window.onkeyup = e => keys.delete(e.code);
-window.oncontextmenu = e => e.preventDefault();
+canvas.oncontextmenu = e => e.preventDefault();
 const held = (...codes) => Number(codes.some(code => keys.has(code)));
 
 function update(dt){
@@ -85,12 +85,12 @@ async function start(){
   scene.fog = new THREE.Fog(0xffefbf, 11, 35);
   const camera = new THREE.PerspectiveCamera(36,1,.1,60);
   const loader = new THREE.TextureLoader();
-  const [hero,ground,ridge,hedge,tree,flowers,stone] = await Promise.all(
-    ['hero','ground','ridge','hedge','tree','flowers','stone'].map(async name=>{
+  const [ground,ridge,hedge,tree,flowers,stone] = await Promise.all(
+    ['ground','ridge','hedge','tree','flowers','stone'].map(async name=>{
       const map = await loader.loadAsync('assets/'+name+'.png');
       map.colorSpace = THREE.SRGBColorSpace;
       map.magFilter = THREE.NearestFilter;
-      map.minFilter = name==='hero' ? THREE.NearestFilter : THREE.NearestMipmapLinearFilter;
+      map.minFilter = THREE.NearestMipmapLinearFilter;
       return map;
     })
   );
@@ -146,10 +146,16 @@ async function start(){
       card(flowers,2.2,.98,sign*x,.44,z);
     }
   }
+  // Keep the generated atlas local to this player and reuse the texture on slot changes.
+  const hero=new THREE.Texture();
+  hero.colorSpace=THREE.SRGBColorSpace;
+  hero.magFilter=THREE.NearestFilter;
+  hero.minFilter=THREE.NearestFilter;
+  hero.generateMipmaps=false;
   hero.repeat.set(1/8,1/16);
   const player = new THREE.Sprite(new THREE.SpriteMaterial({map:hero,transparent:false,alphaTest:.5}));
-  player.center.set(.5,4/48);
-  player.scale.setScalar(1.24);
+  player.center.set(.5,5/64);
+  player.scale.setScalar(1.38);
   scene.add(player);
   const contact = shadow(0,0,.4,.24);
   const dust = new THREE.BufferGeometry();
@@ -170,7 +176,7 @@ async function start(){
   resize();
   window.addEventListener('resize',resize);
   let last=performance.now();
-  renderer.setAnimationLoop(now=>{
+  function render(now){
     const dt=Math.max(0,Math.min(.05,(now-last)/1000));
     last=now;
     if(panel.open && !needsRender) return;
@@ -189,13 +195,20 @@ async function start(){
     }
     positions.needsUpdate=true;
     renderer.render(scene,camera);
-  });
+  }
+  return {
+    play(sheet){
+      reset();
+      x=360; y=245; face=mode=phase=0;
+      hero.image=sheet;
+      hero.needsUpdate=true;
+      resize();
+      last=performance.now();
+      renderer.setAnimationLoop(render);
+    },
+    stop(){
+      reset();
+      renderer.setAnimationLoop(null);
+    }
+  };
 }
-start().catch(error=>{
-  console.error(error);
-  document.querySelector('header').textContent='게임을 불러오지 못했습니다. WebGL 2 지원과 연결을 확인해 주세요.';
-});
-
-
-
-
