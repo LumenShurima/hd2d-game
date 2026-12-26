@@ -56,7 +56,7 @@ window.onkeyup = e => keys.delete(e.code);
 canvas.oncontextmenu = e => e.preventDefault();
 const held = (...codes) => Number(codes.some(code => keys.has(code)));
 
-function update(dt){
+function update(dt,level){
   time += dt;
   const u = joystick === null ? held('KeyD','ArrowRight')-held('KeyA','ArrowLeft') : dx;
   const v = joystick === null ? held('KeyS','ArrowDown')-held('KeyW','ArrowUp') : dy;
@@ -67,10 +67,16 @@ function update(dt){
   if(length > .13){
     face = Math.abs(u)>Math.abs(v) ? (u>0?1:3) : (v>0?0:2);
     next = fast ? 3 : 2;
-    const distance = dt*(fast ? 119 : 58)/length;
-    x = Math.min(592,Math.max(128,x+u*distance));
-    const edge = Math.max(0,Math.abs(x-360)-110);
-    y = Math.max(181+.36*edge,Math.min(338-.21*edge,y+v*distance*.74));
+    if(level){
+      const distance=dt*(fast?5.3:2.85)/length;
+      if(level.free(x+u*distance,y))x+=u*distance;
+      if(level.free(x,y+v*distance))y+=v*distance;
+    }else{
+      const distance = dt*(fast ? 119 : 58)/length;
+      x = Math.min(592,Math.max(128,x+u*distance));
+      const edge = Math.max(0,Math.abs(x-360)-110);
+      y = Math.max(181+.36*edge,Math.min(338-.21*edge,y+v*distance*.74));
+    }
   } else if(mode === 1 || (mode === 0 && phase>.42)) next = 1;
   if(next !== mode) phase = 0;
   mode = next;
@@ -79,6 +85,7 @@ function update(dt){
 
 // The world uses X/Z for movement and Y for height. Sprites face the perspective camera.
 async function start(){
+  if(new URLSearchParams(location.search).get('map')!=='forest')return startRapids();
   const renderer = new THREE.WebGLRenderer({canvas, antialias:false, alpha:false});
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x94ceda);
