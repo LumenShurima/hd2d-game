@@ -1,0 +1,11 @@
+# Only reviewed web assets belong in this repository.
+*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/style.css
+!/game.js
+!/assets/
+!/assets/glade.png
+!/assets/hero.png
+!/assets/ridge.png
