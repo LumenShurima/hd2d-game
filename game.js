@@ -81,7 +81,7 @@ const ridge = new Image();
 ridge.src = 'assets/ridge.png';
 const forest = new Image(), hero = new Image();
 forest.src = 'assets/glade.png';
-hero.src = 'assets/hero.png';
+hero.src = 'assets/hero.png?v=gray1';
 function draw(){
   const aspect = innerWidth/innerHeight;
   const h = Math.floor(Math.min(aspect < 1 ? 312 : 368,720/aspect));
