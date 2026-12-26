@@ -154,8 +154,8 @@ async function start(){
   hero.generateMipmaps=false;
   hero.repeat.set(1/8,1/16);
   const player = new THREE.Sprite(new THREE.SpriteMaterial({map:hero,transparent:false,alphaTest:.5}));
-  player.center.set(.5,2/48);
-  player.scale.set(.92,1.38,1);
+  player.center.set(.5,1/64);
+  player.scale.set(1.45,1.45,1);
   scene.add(player);
   const contact = shadow(0,0,.4,.24);
   const dust = new THREE.BufferGeometry();

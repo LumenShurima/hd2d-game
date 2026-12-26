@@ -201,12 +201,12 @@ function makeStage(canvas){
   for(let i=0;i<dots.count;i++)dots.setXYZ(i,rand()*8-4,rand()*3,-rand()*3);
   const sparks=new T.Points(motif,new T.PointsMaterial({size:.034,color:0xffcc61,transparent:true,opacity:.85}));
   scene.add(sparks);
-  const sprite=document.createElement('canvas');sprite.width=32;sprite.height=48;
+  const sprite=document.createElement('canvas');sprite.width=sprite.height=64;
   const ctx=sprite.getContext('2d'),texture=new T.CanvasTexture(sprite);
   texture.colorSpace=T.SRGBColorSpace;
   texture.magFilter=T.NearestFilter;texture.minFilter=T.NearestFilter;texture.generateMipmaps=false;
   // A cutout mesh supports depth passes and casts the silhouette of the current frame.
-  const actor=new T.Mesh(new T.PlaneGeometry(1.4,2.1),
+  const actor=new T.Mesh(new T.PlaneGeometry(2.22,2.22),
     new T.MeshBasicMaterial({map:texture,alphaTest:.5,side:T.DoubleSide,fog:false}));
   actor.castShadow=true;
   scene.add(actor);
@@ -224,7 +224,7 @@ function makeStage(canvas){
     renderer.setSize(pw,ph,false);target.setSize(pw,ph);uniforms.texel.value.set(1/pw,1/ph);
     const half=zoom ? .86:1.79;
     camera.left=-half*w/h;camera.right=half*w/h;camera.top=half;camera.bottom=-half;
-    const y=zoom?1.48:.99;
+    const y=zoom?1.38:.99;
     camera.position.set(0,y+2.9,7);camera.lookAt(0,y,0);camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
     for(const [source,uniform] of [[lamp,uniforms.lightUV],[second,uniforms.lampUV]]){
@@ -232,7 +232,7 @@ function makeStage(canvas){
       uniform.value.set(.5+.5*pos.x,.5+.5*pos.y);
     }
     actor.quaternion.copy(camera.quaternion);
-    actor.position.set(0,.899,0);
+    actor.position.set(0,.98,0);
     dirty=true;
   }
   new ResizeObserver(resize).observe(canvas);
@@ -250,7 +250,7 @@ function makeStage(canvas){
   }
   return {
     update(tile,close){
-      ctx.clearRect(0,0,32,48);ctx.drawImage(tile,0,0);
+      ctx.clearRect(0,0,64,64);ctx.drawImage(tile,0,0);
       texture.needsUpdate=true;dirty=true;
       if(close!==zoom || !handle){zoom=close;resize();}
       if(!handle)handle=requestAnimationFrame(loop);

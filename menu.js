@@ -1,22 +1,25 @@
 'use strict';
 (()=>{
+  const fabric=['#3c49ad','#466ac9','#557e85','#c6eefd','#0098b2','#134507','#2f8136','#ab1e1e','#832121','#c36072','#621e78','#4a5057','#797580','#e5e6c7','#f3c03f','#744b30','#75502d','#996b4a'];
   const palettes={
-    skin:['#ffe1cd','#e6b68a','#e2a06d','#bc7954','#975a40','#704031','#4d302c'],
-    hairColor:['#51485f','#683e32','#995538','#ecaf52','#ddd5bf','#3d6481','#74548b','#d16a7f'],
-    iris:['#514136','#ba783a','#498377','#45667e','#7054b5','#dc6189','#be3639','#698292'],
-    clothes:['#396e6b','#365aa3','#a7463d','#6856a7','#d58543','#537442','#505061','#df899d']
+    skin:['#f9d5ba','#fdd082','#d38b59','#ba8454','#ae6b3f','#9c663e','#603429','#c9d0ee','#a9c9ca'],
+    hairColor:['#31313e','#7c7c7c','#5f1f04','#ae682a','#b6550e','#faa301','#fccf56','#eddf95','#d8dcdc','#aaaaaa','#e976c4','#c7341b','#5662f3','#a966dd','#fabbc6','#0074cb','#0d384d','#007c00'],
+    iris:['#5686ae','#53b351','#b90da0','#cb4a39','#be734b','#d9bf46','#544c2e','#8b8979'],
+    clothes:fabric,scarfColor:fabric,legColor:fabric,bootColor:fabric
   };
   const fields={
-    skin:['피부색'],face:['얼굴형','둥근형','달걀형','볼통통','각진형'],
+    skin:['피부색'],face:['얼굴형','기본 A','기본 B','둥근형','긴 얼굴','작은 A','작은 B'],
+    earStyle:['귀 모양','기본','요정 귀','넓은 귀'],nose:['코','기본','둥근 코'],glasses:['안경','없음','둥근 안경'],
+    body:['기본 체형','체형 A','체형 B'],scarf:['목도리','없음','착용'],
     detail:['볼 장식','없음','홍조','주근깨'],mouth:['입 모양','기본','미소','놀람'],
-    hair:['헤어스타일','샤기컷','단발','긴 머리','포니테일','양 갈래','가르마','민머리'],hairColor:['머리색'],
-    eyes:['눈매','동그란','올라간','처진','나른한','고양이','반달','날카로운','초롱초롱'],
+    hair:['헤어스타일','샤기컷','단발','긴 머리','포니테일','양 갈래','가르마','민머리','헝클어진','뾰족머리','곱슬','땋은 머리','웨이브','긴 샤기','픽시컷','아이돌','앞머리'],hairColor:['머리색'],
+    eyes:['눈매','기본','화난 눈','슬픈 눈','나른한','놀란 눈','웃는 눈','날카로운','빛나는 눈'],
     iris:['눈동자 색'],brows:['눈썹','일자','갈매기','팔자','두꺼운','없음'],
-    outfit:['의상','튜닉','여행자','로브'],clothes:['옷 색상']
+    outfit:['의상','긴소매','가죽 갑옷','판금 갑옷','반소매','사슬 갑옷'],clothes:['상의 색상'],scarfColor:['목도리 색상'],legColor:['바지 색상'],bootColor:['장화 색상']
   };
   const sections={
     '얼굴':{
-      '스타일':['skin','face','detail','mouth'],
+      '스타일':['skin','face','earStyle','nose','detail','mouth'],
       '윤곽':['faceWidth','faceHeight','forehead','cheek','jaw','chin'],
       '귀':['earSize','earHeight','earOut'],
       '입':['mouthWidth','mouthY','smile'],
@@ -30,15 +33,15 @@
       '눈썹':['browY','browGap','browWidth','browWeight','browTilt','browArch']
     },
     '체형':{
-      '비율':['height','build','neck','torso'],
+      '비율':['height','build','neck','torso'],'기본형':['body'],
       '상체':['shoulders','waist','armLength','armWidth','hand'],
       '하체':['legLength','legWidth','legGap']
     },
-    '의상':{'스타일':['outfit','clothes'],'세부 조절':['hem','flare','sleeve','belt','boot']}
+    '의상':{'스타일':['outfit','clothes'],'장비':['scarf','scarfColor','glasses'],'배색':['legColor','bootColor'],'세부 조절':['hem','flare','sleeve','belt','boot']}
   };
   const maximum={height:3,build:2};
-  const base={name:'',skin:'#ffe1cd',face:0,detail:0,mouth:0,hair:0,hairColor:'#51485f',
-    eyes:0,iris:'#45667e',brows:4,outfit:1,clothes:'#365aa3',...Avatar.neutral};
+  const base={name:'',skin:'#f9d5ba',face:0,detail:0,mouth:0,hair:0,hairColor:'#31313e',
+    eyes:0,iris:'#5686ae',brows:4,outfit:1,clothes:'#e5e6c7',...Avatar.defaults};
   let currentGroup;
   const activeFields=()=>sections[section][currentGroup];
   const menu=el('menu'), editor=el('editor'), name=el('nickname'), popup=el('confirm');
@@ -56,6 +59,7 @@
     const p=JSON.parse(raw);
     if(!p || typeof p.name!=='string' || !p.name.trim()) throw Error('Invalid name');
     for(const [k,options] of Object.entries(fields)){
+      if(!(k in p) && k in Avatar.defaults) p[k]=Avatar.defaults[k];
       const value=p[k];
       if(palettes[k]){
         if(!/^#[0-9a-f]{6}$/i.test(value)) throw Error('Invalid color');
@@ -78,15 +82,14 @@
     return b;
   }
   function portrait(ctx,p,part=null){
-    const {chin}=Avatar.pose(p);
     const tile=Avatar.draw(p,0,0,0,false,part);
     const [x,y,w,h]={
-      face:[3,chin-20,25,22],hair:[1,chin-21,29,26],
-      ears:[2,chin-11,27,12],upper:[2,chin-1,27,18],lower:[4,32,24,15],
-      eyes:[5,chin-10,21,10],brows:[5,chin-13,21,10],
-      detail:[5,chin-7,21,10],mouth:[9,chin-5,13,7],
-      outfit:[1,18,29,29],proportions:[1,17,29,30]
-    }[part] || [-8,0,48,48];
+      face:[15,8,34,32],hair:[11,6,42,40],earStyle:[13,16,38,22],nose:[20,24,24,13],
+      ears:[13,16,38,22],upper:[12,29,40,27],lower:[14,43,36,21],
+      eyes:[20,23,24,13],brows:[20,21,24,13],glasses:[14,20,36,20],
+      detail:[20,25,24,13],mouth:[22,27,20,11],scarf:[12,27,40,25],
+      outfit:[11,28,42,36],proportions:[10,22,44,42],body:[5,6,54,58]
+    }[part] || [2,4,60,60];
     const c=ctx.canvas;c.width=w;c.height=h;
     ctx.imageSmoothingEnabled=false;
     ctx.drawImage(tile,-x,-y);
@@ -193,7 +196,7 @@
     }
     const pane=el('options');
     pane.replaceChildren();
-    if(currentGroup!=='스타일'){
+    if(activeFields()[0] in Avatar.controls){
       renderControls(pane);
       pane.scrollTop=0;
       preview();
@@ -234,7 +237,7 @@
     refresh();
   }
   function refresh(){
-    if(currentGroup!=='스타일'){
+    if(activeFields()[0] in Avatar.controls){
       renderControls(el('options'));
       preview();
       return;
@@ -246,7 +249,8 @@
         if(!palettes[k]){
           b.querySelector('canvas')?.remove();
           // Uniform gray anatomy keeps other edits out of the comparison.
-          const sample={...base,[k]:i,hairColor:draft.hairColor,iris:draft.iris,clothes:draft.clothes};
+          const sample={...base,body:draft.body,[k]:i,hairColor:draft.hairColor,iris:draft.iris,clothes:draft.clothes,
+            legColor:draft.legColor,bootColor:draft.bootColor,scarfColor:draft.scarfColor};
           b.prepend(image(sample,k));
         }
       });
@@ -259,11 +263,13 @@
   }
   function blocked(k){
     if(section==='헤어' && draft.hair===6) return '헤어스타일을 먼저 선택해 주세요.';
-    if(k==='tailLength' && ![2,3].includes(draft.hair)) return '긴 머리와 포니테일에서 조절할 수 있어요.';
+    if(k==='tailLength' && ![2,3,4,10,11,12].includes(draft.hair)) return '긴 헤어스타일에서 조절할 수 있어요.';
+    if(currentGroup==='귀' && !draft.earStyle) return '스타일에서 요정 귀 또는 넓은 귀를 선택해 주세요.';
     if(currentGroup==='볼' && draft.detail===0) return '볼 장식을 먼저 선택해 주세요.';
     if(currentGroup==='눈썹' && draft.brows===4) return '눈썹을 먼저 선택해 주세요.';
-    if(currentGroup==='눈동자' && draft.eyes===5) return '반달눈은 눈동자가 보이지 않아요.';
-    if(draft.eyes===5 && ['eyeWide','opening','tilt','lash','eyeSize'].includes(k)) return '반달눈에서는 눈 모양이 고정됩니다.';
+    if(currentGroup==='눈동자' && draft.eyes===5) return '웃는 눈은 눈동자가 보이지 않아요.';
+    if(draft.eyes===5 && ['eyeWide','opening','tilt','lash','eyeSize'].includes(k)) return '웃는 눈에서는 눈 모양이 고정됩니다.';
+    if(k==='belt' && draft.outfit===4) return '사슬 갑옷에는 허리띠가 없습니다.';
     if(k==='smile' && draft.mouth===2) return '기본 입과 미소에서 조절할 수 있어요.';
     return '';
   }
@@ -327,7 +333,7 @@
       function set(v){
         draft[k]=Math.max(-levels,Math.min(levels,v))*limit/levels;
         if(plain && section!=='체형' && !['윤곽','귀'].includes(currentGroup)) skeleton(false);
-        if(k==='tailLength' && direction===0 && draft.hair===3) direction=1;
+        if(k==='tailLength' && direction===0 && [3,10].includes(draft.hair)) direction=1;
         sync();
         isolate();
         preview();
@@ -341,7 +347,7 @@
   }
   function choose(k,v){
     draft[k]=v;
-    if(!["face","height","build"].includes(k) && plain) skeleton(false);
+    if(!['face','body','earStyle'].includes(k) && plain) skeleton(false);
     if(['얼굴','눈매'].includes(section)) direction=0;
     refresh();
   }
@@ -419,6 +425,11 @@
   window.addEventListener('keydown',e=>{
     if(!editor.hidden && !popup.open && !e.isComposing && e.key==='Escape') el('back').click();
   });
-  window.addEventListener('storage',()=>{if(!el('home').hidden && !busy) home();});
-  home();
+  window.addEventListener('storage',async()=>{await Avatar.ready;if(!el('home').hidden && !busy) home();});
+  el('slots').textContent='캐릭터 불러오는 중…';
+  Avatar.ready.then(home).catch(error=>{
+    console.error(error);
+    el('slots').textContent='캐릭터를 불러오지 못했습니다.';
+    button(el('slots'),'다시 시도',()=>location.reload());
+  });
 })();

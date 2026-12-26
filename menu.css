@@ -185,3 +185,5 @@
   #stage{right:var(--pane)}
 }
 @media(orientation:portrait){#model{width:min(75%,28dvh)}}
+#credits{margin:10px auto 0;text-align:center;color:#f5d69e;font-size:13px;text-underline-offset:4px;padding:6px 0}
+@media(orientation:landscape) and (max-height:450px){#credits{margin-top:0;padding:3px 0}#storage{margin-top:4px}}
