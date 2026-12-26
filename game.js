@@ -1,6 +1,6 @@
 'use strict';
 const el = id => document.getElementById(id);
-const canvas = document.querySelector('canvas'), ctx = canvas.getContext('2d');
+const canvas = document.querySelector('canvas');
 const panel = document.querySelector('dialog');
 const stick = el('stick'), dash = el('dash');
 const keys = new Set();
@@ -77,51 +77,125 @@ function update(dt){
   phase += dt;
 }
 
-const ridge = new Image();
-ridge.src = 'assets/ridge.png';
-const forest = new Image(), hero = new Image();
-forest.src = 'assets/glade.png';
-hero.src = 'assets/hero.png?v=gray1';
-function draw(){
-  const aspect = innerWidth/innerHeight;
-  const h = Math.floor(Math.min(aspect < 1 ? 312 : 368,720/aspect));
-  const w = Math.round(h*aspect);
-  if(canvas.width!==w || canvas.height!==h){
-    canvas.width=w;
-    canvas.height=h;
-    ctx.imageSmoothingEnabled=false;
+// The world uses X/Z for movement and Y for height. Sprites face the perspective camera.
+async function start(){
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:false, alpha:false});
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x94ceda);
+  scene.fog = new THREE.Fog(0xffefbf, 11, 35);
+  const camera = new THREE.PerspectiveCamera(36,1,.1,60);
+  const loader = new THREE.TextureLoader();
+  const [hero,ground,ridge,hedge,tree,flowers,stone] = await Promise.all(
+    ['hero','ground','ridge','hedge','tree','flowers','stone'].map(async name=>{
+      const map = await loader.loadAsync('assets/'+name+'.png');
+      map.colorSpace = THREE.SRGBColorSpace;
+      map.magFilter = THREE.NearestFilter;
+      map.minFilter = name==='hero' ? THREE.NearestFilter : THREE.NearestMipmapLinearFilter;
+      return map;
+    })
+  );
+  const plane = new THREE.PlaneGeometry(1,1);
+  function card(map,w,h,x,y,z,options={}){
+    const mesh = new THREE.Mesh(plane,new THREE.MeshBasicMaterial({map,alphaTest:.45,...options}));
+    mesh.position.set(x,y,z);
+    mesh.scale.set(w,h,1);
+    scene.add(mesh);
+    return mesh;
   }
-  const left = Math.round(Math.max(0,Math.min(720-w,x-w/2)));
-  const top = Math.round(Math.max(0,Math.min(410-h,y-h*(aspect < 1 ? .54 : .62))));
-  ctx.setTransform(1,0,0,1,-left,-top);
-  // The distant ridge moves more slowly than the forest floor.
-  const drift = Math.round((left-(720-w)/2)*.16);
-  ctx.drawImage(ridge,drift,0);
-  ctx.drawImage(forest,0,0);
-  const size = Math.round(49+(y-181)*.12);
-  ctx.fillStyle='#38202e65';
-  ctx.beginPath();
-  ctx.ellipse(x-2,y,size*.31,size*.085,-.08,0,Math.PI*2);
-  ctx.fill();
-  const frame = Math.floor(phase*[0,3.6,10,15][mode])%8;
-  ctx.drawImage(hero,frame*48,(mode*4+face)*48,48,48,Math.round(x-size/2),Math.round(y-size*44/48),size,size);
-  ctx.fillStyle='#fff6a1';
-  for(let i=0;i<105;i++){
-    const px=(i*137+time*4)%720, py=(i*83+Math.sin(i+time)*5-time*3%410+410)%410;
-    ctx.globalAlpha=.45+.44*Math.sin(i+2*time);
-    ctx.fillRect(Math.round(px),Math.round(py),1+i%2,1+i%2);
+  ground.wrapS=THREE.MirroredRepeatWrapping; ground.repeat.x=2; ground.offset.x=-.5;
+  const floor = card(ground,52,18,0,0,0);
+  floor.rotation.x=-Math.PI/2;
+  card(ridge,56,9,0,2.55,-15,{fog:false});
+  card(hedge,40,5,0,2.32,-8.8);
+  const sun = new THREE.DirectionalLight(0xfff1cb,2.1);
+  sun.position.set(5,8,3);
+  scene.add(sun,new THREE.HemisphereLight(0xfff8e1,0x74909a,2));
+  const disk = new THREE.CircleGeometry(1,24);
+  const shade = new THREE.MeshBasicMaterial({color:0x112235,transparent:true,opacity:.37,depthWrite:false});
+  function shadow(x,z,w,h){
+    const mesh=new THREE.Mesh(disk,shade);
+    mesh.rotation.x=-Math.PI/2;
+    mesh.scale.set(w,h,1);
+    mesh.position.set(x,.012,z);
+    scene.add(mesh);
+    return mesh;
   }
-  ctx.globalAlpha=1;
+  const blocks = new THREE.InstancedMesh(new THREE.BoxGeometry(),new THREE.MeshLambertMaterial({map:stone}),64);
+  const block = new THREE.Object3D();
+  let count=0;
+  for(const [x,z,n] of [[-4.3,-4.4,6],[-3,-5,3],[3,-5.2,4],[4.15,-4.6,7],[5.1,-4,2],[-7,-2,4],[7,-2,5]]){
+    for(let i=0;i<=n;i++){
+      const width = i===n || i===0 ? 1.02 : .79;
+      block.scale.set(width,i===n ? .22 : .38,width);
+      block.position.set(x,.38*i+block.scale.y/2,z);
+      block.rotation.y=.08*Math.sin(i+x);
+      block.updateMatrix();
+      blocks.setMatrixAt(count++,block.matrix);
+    }
+    shadow(x-.3,z+.1,1,.61);
+    card(flowers,1.85,.82,x,.35,z+.58);
+  }
+  blocks.count=count;
+  scene.add(blocks);
+  for(const sign of [-1,1]){
+    for(const [x,z,s] of [[8,-6,9],[5.9,-3.4,7.3],[8.6,-.6,8],[9.2,3,9],[9.5,4.3,6.4]]){
+      card(tree,-sign*s,s*.933,sign*x,s*.45,z);
+      shadow(sign*x,z,1.8,.7);
+    }
+    for(const [x,z] of [[2.4,-6],[5,-2.5],[6,-1.9],[7.6,1.5],[4,4.65],[2.6,4.85],[6.8,4.2]]){
+      card(flowers,2.2,.98,sign*x,.44,z);
+    }
+  }
+  hero.repeat.set(1/8,1/16);
+  const player = new THREE.Sprite(new THREE.SpriteMaterial({map:hero,transparent:false,alphaTest:.5}));
+  player.center.set(.5,4/48);
+  player.scale.setScalar(1.24);
+  scene.add(player);
+  const contact = shadow(0,0,.4,.24);
+  const dust = new THREE.BufferGeometry();
+  const positions = new THREE.Float32BufferAttribute(new Float32Array(150*3),3);
+  dust.setAttribute('position',positions);
+  const motes = new THREE.Points(dust,new THREE.PointsMaterial({color:0xfff6a0,size:.036,transparent:true,opacity:.84,depthWrite:false}));
+  motes.frustumCulled=false;
+  scene.add(motes);
+  let needsRender=true;
+  function resize(){
+    needsRender=true;
+    const scale=Math.min(devicePixelRatio,1.5,1350/Math.max(innerWidth,innerHeight));
+    renderer.setSize(Math.round(innerWidth*scale),Math.round(innerHeight*scale),false);
+    camera.aspect=innerWidth/innerHeight;
+    camera.fov=camera.aspect<1 ? 32 : 36;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener('resize',resize);
+  let last=performance.now();
+  renderer.setAnimationLoop(now=>{
+    const dt=Math.max(0,Math.min(.05,(now-last)/1000));
+    last=now;
+    if(panel.open && !needsRender) return;
+    needsRender=false;
+    if(!panel.open) update(dt);
+    const px=(x-360)/40, pz=(y-245)/30;
+    const frame=Math.floor(phase*[0,3.6,10,15][mode])%8;
+    hero.offset.set(frame/8,1-(mode*4+face+1)/16);
+    player.position.set(px,.025,pz);
+    contact.position.set(px-.04,.012,pz);
+    const cx=px*(camera.aspect<1 ? 1 : .81);
+    camera.position.set(cx,3.08,pz*.79+8);
+    camera.lookAt(cx,.72,pz*.79);
+    for(let i=0;i<positions.count;i++){
+      positions.setXYZ(i,(i*7.31+time*.11)%18-9,(i*.437+time*.12)%4,(i*3.76)%11-7);
+    }
+    positions.needsUpdate=true;
+    renderer.render(scene,camera);
+  });
 }
-let last = performance.now();
-function loop(now){
-  if(!panel.open){
-    update(Math.min(.05,(now-last)/1000));
-    draw();
-  }
-  last=now;
-  requestAnimationFrame(loop);
-}
-Promise.all([ridge.decode(),forest.decode(),hero.decode()]).then(()=>requestAnimationFrame(loop));
+start().catch(error=>{
+  console.error(error);
+  document.querySelector('header').textContent='게임을 불러오지 못했습니다. WebGL 2 지원과 연결을 확인해 주세요.';
+});
+
+
 
 

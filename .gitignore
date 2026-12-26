@@ -6,6 +6,12 @@
 !/style.css
 !/game.js
 !/assets/
-!/assets/glade.png
+!/assets/ground.png
+!/assets/stone.png
+!/assets/hedge.png
+!/assets/tree.png
+!/assets/flowers.png
+!/three.min.js
+!/three-LICENSE.txt
 !/assets/hero.png
 !/assets/ridge.png
