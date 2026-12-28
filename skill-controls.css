@@ -21,10 +21,14 @@
 #skillHud .quick-cooldown{position:absolute;inset:0;display:grid;place-items:center;font:bold 18px system-ui;color:white;text-shadow:0 1px 4px #000;z-index:1}
 #skillHud .cooling .wheel-icon{opacity:.3}
 #world #skillHud button:focus-visible{outline:3px solid #fff0be;outline-offset:1px}
-#skillHud .skill-status{position:fixed;top:calc(var(--top) + 92px);left:50%;transform:translateX(-50%);display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;width:min(300px,calc(100vw - 32px));padding:7px 9px;background:#0b2635ef;border:1px solid #9ed8e66b;border-radius:10px;box-shadow:0 3px 10px #001a2b66}
+#skillHud .skill-status{position:fixed;bottom:var(--bottom);left:50%;transform:translateX(-50%);display:grid;grid-template-columns:1fr auto;gap:5px 10px;width:min(420px,calc(100vw - var(--cluster)*2 - 64px));padding:10px 12px;background:#0b2635ef;border:1px solid #9ed8e66b;border-radius:10px;box-shadow:0 3px 10px #001a2b66}
 #skillHud .skill-label{flex:1;line-height:1.5;min-width:130px}
+#skillHud .skill-description,#skillHud .skill-hint{grid-column:1/-1;margin:0;line-height:1.5;word-break:keep-all}
+#skillHud .skill-description{color:#d1e1e4;font-size:12px}
+#skillHud .skill-hint{color:#ffe2a2;font-size:11px}
 #world #skillHud .skill-cancel{position:relative;min-width:44px;min-height:44px;background:#23444d;border:1px solid #bad6d080;border-radius:8px;font-size:12px;pointer-events:auto}
-#skillHud progress{order:3;width:100%;height:7px;border:0;border-radius:4px;overflow:hidden;accent-color:#8cdcff;background:#081b2b}
+#world #skillHud .skill-cancel{grid-column:2;grid-row:1;padding:5px 8px;align-self:center;white-space:nowrap}
+#skillHud progress{grid-column:1/-1;width:100%;height:9px;border:0;border-radius:4px;overflow:hidden;accent-color:#8cdcff;background:#081b2b}
 #skillHud progress::-webkit-progress-bar{background:#081b2b}
 #skillHud progress::-webkit-progress-value{background:linear-gradient(90deg,#5795f1,#c3faff)}
 #skillHud [hidden]{display:none!important}
@@ -32,3 +36,6 @@
 .skill-aiming{cursor:crosshair}
 body:has(dialog[open]) #skillHud{visibility:hidden}
 body:has(#skillHud .skill-status:not([hidden]))>.trail-toast{visibility:hidden}
+#world:has(.skill-status:not([hidden])) #tips{visibility:hidden}
+@media(max-width:760px){#skillHud .skill-status{bottom:calc(var(--bottom) + var(--action-cy) + var(--action-radius)*.966 + var(--orb)*.5 + 12px);width:min(420px,calc(100vw - 32px))}}
+@media(max-height:420px){#skillHud .skill-status{bottom:var(--bottom);width:max(200px,calc(100vw - var(--cluster)*2 - 40px));padding:7px 9px;gap:3px 8px}#skillHud .skill-description,#skillHud .skill-hint{font-size:10px}}

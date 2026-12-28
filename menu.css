@@ -38,6 +38,8 @@
 .openSlot:after{content:"";width:8px;height:8px;transform:rotate(45deg);border:solid var(--gold);border-width:1.5px 1.5px 0 0;margin-left:auto;flex:none}
 #menu .editSlot{position:absolute;right:6px;width:46px;height:46px;color:#f7d799;border-left:1px solid var(--line);display:grid;place-items:center}
 #storage{display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;color:#c4d6cd;margin:22px 0 0}
+#menu .fullscreen-home{flex:none;align-self:center;margin-top:16px;min-height:44px;padding:9px 24px;border:1px solid #dec58780;border-radius:8px;background:#153b3be6;color:#ffe2a0;font-size:14px}
+#home>.fullscreen-feedback{text-align:center}
 #editor{position:absolute;right:0;top:0;bottom:0;width:var(--pane);display:flex;flex-direction:column;gap:14px;background:linear-gradient(125deg,#153b3bf7,#081f27fa);border-left:1px solid #dab36e88;box-shadow:-15px 0 65px #00191f66;padding:max(16px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) 22px}
 #bar,#actions,#tabs,.name{display:flex;align-items:center;flex:none}
 #bar{justify-content:space-between}

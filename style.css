@@ -33,6 +33,10 @@ dialog{background:#122d32f7;border:1px solid #e5bd78;border-radius:16px;color:#f
 dialog::backdrop{background:#07162288}
 #world #resume,#world #leave{position:static;width:100%;border-radius:10px;background:#fbd789;color:#233538;padding:12px;font-weight:bold}
 #world #leave{background:#203e41;color:#ffe2a0;margin-top:8px}
+#world #pauseMenu [data-fullscreen]{position:static;width:100%;border-radius:10px;background:#203e41;color:#ffe2a0;margin-top:8px;padding:10px;font-size:14px}
+.fullscreen-feedback{font:12px/1.5 system-ui;color:#ffe0a2;margin:6px 0}
+.fullscreen-feedback:empty{display:none}
+[data-fullscreen]:disabled{opacity:.5;cursor:default}
 @media(max-width:480px){
   #pauseMenu{padding:14px;font-size:14px;line-height:1.5}
   #pauseMenu h2,#pauseMenu p{margin:10px 0}
