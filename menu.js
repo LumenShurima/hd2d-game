@@ -114,10 +114,10 @@
       try{p=read(i);}catch{failed=true;}
       const row=document.createElement('div');
       row.className=p?'slot filled':'slot';
-      const open=button(row,'',()=>p ? play(p) : edit(i,p));
+      const open=button(row,'',()=>p ? play(p,i) : edit(i,p));
       open.className='openSlot';
       if(p){
-        open.append(image(p));
+        open.append(image(Trail.appearance(p,p.trail)));
         open.setAttribute('aria-label',p.name+' 입장');
         const editButton=button(row,'',()=>edit(i,p));
         editButton.className='editSlot';
@@ -413,18 +413,27 @@
     }
     if(!persist(p)) return;
     home();
-    if(enter) play(p);
+    if(enter) play(p,index);
   }
   el('save').onclick=()=>save(false);
   el('enter').onclick=()=>save(true);
-  async function play(p){
+  async function play(p,slot){
     if(busy) return;
     busy=true;
     el('home').inert=true;
     notify('숲길로 들어가는 중…');
     try{
       game??=await start();
-      const sheet=Avatar.sheet(p);
+      // Store progress with the character so edits retain it and deletion clears it.
+      let snapshot=JSON.stringify(p);
+      const saveTrail=trail=>{
+        if(JSON.stringify(read(slot))!==snapshot) return false;
+        const next=JSON.stringify({...p,trail});
+        localStorage.setItem(key(slot),next);
+        snapshot=next;
+        return true;
+      };
+      const sheet=PlayerMenu.enter(p,saveTrail,sheet=>game.setSheet(sheet),game.collect);
       el('world').hidden=false;
       game.play(sheet);
       menu.hidden=true;
@@ -438,7 +447,7 @@
       el('home').inert=false;
     }
   }
-  el('leave').onclick=()=>{panel.close();game.stop();home();};
+  el('leave').onclick=()=>{panel.close();game.stop();PlayerMenu.leave();home();};
   window.addEventListener('keydown',e=>{
     if(!editor.hidden && !popup.open && !e.isComposing && e.key==='Escape') el('back').click();
   });

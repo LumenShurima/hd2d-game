@@ -1,0 +1,23 @@
+{
+  "id": "sunlit.fireball.forge.v1",
+  "art_source": "host_image",
+  "atlas": "atlas.png",
+  "cols": 3,
+  "rows": 2,
+  "cell": 192,
+  "anchor": [
+    96,
+    96
+  ],
+  "frameMs": [
+    50,
+    50,
+    50,
+    50,
+    100,
+    100
+  ],
+  "impactFrame": 4,
+  "worldSize": 1.65,
+  "loop": false
+}

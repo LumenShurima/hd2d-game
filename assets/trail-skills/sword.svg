@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="sky" cx=".59" cy=".36" r=".78">
+      <stop stop-color="#8bf6ff"/><stop offset=".34" stop-color="#1487f6"/>
+      <stop offset=".65" stop-color="#163ca3"/><stop offset="1" stop-color="#0e163a"/>
+    </radialGradient>
+    <linearGradient id="slash" x1=".08" y1=".85" x2=".83" y2="0">
+      <stop stop-color="#1479ff" stop-opacity="0"/><stop offset=".61" stop-color="#71efff"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="steel" x1=".26" y1=".1" x2=".6" y2="1">
+      <stop stop-color="#fff"/><stop offset=".35" stop-color="#aef0ff"/><stop offset=".47" stop-color="#f9ffff"/>
+      <stop offset=".75" stop-color="#a4d7ff"/><stop offset="1" stop-color="#f7fcff"/>
+    </linearGradient>
+    <linearGradient id="shadows" x1=".69" y1="0" x2=".58" y2="1">
+      <stop stop-color="#75c2ff"/><stop offset=".3" stop-color="#4377bb"/><stop offset=".52" stop-color="#84bdfa"/>
+      <stop offset=".73" stop-color="#4e80d0"/><stop offset="1" stop-color="#182b73"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fff9ad"/><stop offset=".52" stop-color="#ffca4a"/>
+      <stop offset=".69" stop-color="#ce651d"/><stop offset="1" stop-color="#fff6a4"/>
+    </linearGradient>
+    <path id="glint" d="M0-9 1.7-1.7 6 0 1.7 1.6 0 9-1.6 1.6-6 0-1.6-1.6Z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h128v128H0z"/>
+  <path fill="#309fff" opacity=".36" d="M0 53 80 0H40L0 39M0 87 110 0H73L0 69M59 128 128 20V77L74 128M89 128 128 79V104Z"/>
+  <path fill="url(#slash)" d="M-8 121Q106 117 128-23Q144 121-8 121M38 132Q105 120 128 64Q117 109 70 128M0 83Q18 25 103-8Q14 16-3 64"/>
+  <path fill="#e6ffff" d="M12 120Q97 110 124 24Q108 112 12 120M5 55Q26 18 84 0Q23 24 5 55M66 118 82 111 112 82Z"/>
+  <g transform="translate(41 87) rotate(45)">
+    <path fill="#0d2454" opacity=".8" d="M-15 2V-80L0-105 16-80V2L7 9 8 34 0 43-8 34-7 9Z"/>
+    <path fill="url(#steel)" stroke="#e6faff" stroke-width="1.3" d="M-13-1V-81L0-104 13-81V-1Z"/>
+    <path fill="url(#shadows)" d="M0-102 13-81V-1H0"/>
+    <path fill="#fff" d="M-13-9V-81L0-104-10-79ZM0-102 1.5-81 0-9-1-81ZM13-1 11-81 0-104 13-81Z"/>
+    <path fill="#2966a2" d="M-5-4-4-36-2-42-1-4Z"/>
+    <path fill="#adf4ff" d="M5-4 4-36 2-42 1-4Z"/>
+    <path fill="#3f2352" stroke="#d48b39" stroke-width="1.5" d="M-5 3H5V34H-5Z"/>
+    <path stroke="#ffbd53" stroke-width="2.3" d="M-5 10 5 15M-5 17 5 22M-5 24 5 29"/>
+    <path fill="url(#gold)" stroke="#42264c" stroke-width="1.5" d="M-8 33-4 29H4L8 33 0 42ZM0 13-12 4-30 2-35-15-25-7-12-5 0-18 12-5 25-7 35-15 30 2 12 4Z"/>
+    <path fill="#fff5ac" d="M-32-11-27-4-9 0 0-16-12-5-25-7M32-11 27-4 9 0 0-16 12-5 25-7"/>
+    <path fill="#103979" stroke="#ffdc49" stroke-width="1.5" d="M-8-1 0-13 8-1 0 9Z"/>
+    <path fill="#2faeff" d="M-6-1 0-11 6-1 0 3Z"/>
+    <path fill="#a1fbff" d="M0-11V-2L-6-1Z"/>
+  </g>
+  <g fill="#faffff">
+    <use xlink:href="#glint" transform="translate(82 28) scale(1.82)"/>
+    <use xlink:href="#glint" transform="translate(29 65) scale(1.15)"/>
+    <use xlink:href="#glint" transform="translate(94 90) scale(.92)"/>
+    <use xlink:href="#glint" transform="translate(51 23) scale(.68)"/>
+    <circle cx="44" cy="37" r="1.5"/><circle cx="118" cy="87" r="1.3"/><circle cx="88" cy="109" r="1.2"/>
+    <circle cx="105" cy="56" r="2"/><circle cx="103" cy="64" r="1"/><circle cx="14" cy="84" r="1.6"/>
+  </g>
+</svg>

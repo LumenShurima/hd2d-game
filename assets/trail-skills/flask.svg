@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="sky" cx=".43" cy=".5" r=".76">
+      <stop stop-color="#ff9af6"/><stop offset=".33" stop-color="#bb46ed"/>
+      <stop offset=".68" stop-color="#4d2289"/><stop offset="1" stop-color="#180f40"/>
+    </radialGradient>
+    <radialGradient id="glass" cx=".53" cy=".65" r=".55">
+      <stop stop-color="#5c55ee"/><stop offset=".64" stop-color="#6f2bbd"/>
+      <stop offset=".78" stop-color="#db83ff"/><stop offset=".96" stop-color="#8bddff"/><stop offset="1" stop-color="#fbffff"/>
+    </radialGradient>
+    <radialGradient id="elixir" cx=".41" cy=".4" r=".67">
+      <stop stop-color="#fff19e"/><stop offset=".27" stop-color="#ff57e9"/>
+      <stop offset=".58" stop-color="#c406ce"/><stop offset=".82" stop-color="#6d12af"/><stop offset="1" stop-color="#38228d"/>
+    </radialGradient>
+    <linearGradient id="gold" x2="1" y2=".2">
+      <stop stop-color="#ffa03c"/><stop offset=".28" stop-color="#fff8a8"/>
+      <stop offset=".55" stop-color="#ffb236"/><stop offset=".79" stop-color="#ac431c"/><stop offset="1" stop-color="#ffcd53"/>
+    </linearGradient>
+    <linearGradient id="veil" x1=".07" y1=".8" x2=".95" y2=".15">
+      <stop stop-color="#f57cff" stop-opacity=".23"/><stop offset=".34" stop-color="#fffbae"/>
+      <stop offset=".6" stop-color="#fafcff"/><stop offset="1" stop-color="#a13dff" stop-opacity=".24"/>
+    </linearGradient>
+    <path id="glint" d="M0-9 1.7-1.7 6 0 1.7 1.6 0 9-1.6 1.6-6 0-1.6-1.6Z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h128v128H0z"/>
+  <path fill="url(#veil)" d="M0 81Q4 23 128 29Q23 5 0 67M7 128Q108 104 128 53Q115 110 46 128M-4 58C27-8 92 55 102-5C92 45 17-7-4 58"/>
+  <g fill="#ffafff" opacity=".38">
+    <circle cx="15" cy="47" r="8"/><circle cx="109" cy="14" r="5"/><circle cx="114" cy="98" r="12"/>
+    <circle cx="16" cy="102" r="5"/><circle cx="50" cy="14" r="4"/>
+  </g>
+  <g transform="rotate(17 64 68)">
+    <path fill="#723264" d="M49 10H79L76 29H52Z"/>
+    <path fill="url(#gold)" d="M51 10H77L74 30H54Z"/>
+    <ellipse cx="64" cy="10" rx="14" ry="5" fill="#a85028" stroke="#ffdc81" stroke-width="2"/>
+    <path fill="url(#glass)" stroke="#f6fcff" stroke-width="2" d="M50 26H78V43A38 38 0 1 1 50 43Z"/>
+    <path fill="url(#elixir)" d="M30 68Q45 72 58 64T91 55A35 35 0 1 1 30 68"/>
+    <path fill="#ffc4ff" d="M30 68Q45 72 58 64T91 55Q84 50 67 64T30 68"/>
+    <path fill="#ff7df8" d="M34 86Q49 113 81 104Q51 122 34 86"/>
+    <path fill="url(#gold)" stroke="#823057" stroke-width="1.4" d="M44 22Q44 19 47 19H81Q84 19 84 22V30Q84 32 81 32H47Q44 32 44 30ZM47 38H81V44L69 46 64 54 59 46 47 44Z"/>
+    <path fill="#fff7bf" d="M46 21H82L78 23H46M49 40H79L57 42H49"/>
+    <path fill="#baffff" d="M60 43 64 38 68 43 64 49Z"/>
+    <path fill="#fffdec" d="M34 68Q38 56 50 52Q42 58 40 65ZM95 77Q103 93 78 104Q92 95 95 77"/>
+    <g fill="#fff6d1">
+      <circle cx="70" cy="72" r="4"/><circle cx="79" cy="81" r="2.5"/><circle cx="46" cy="85" r="2.5"/>
+      <circle cx="65" cy="95" r="2.2"/><circle cx="52" cy="78" r="2.7"/>
+      <use xlink:href="#glint" transform="translate(58 82) scale(1.8)"/>
+    </g>
+  </g>
+  <path fill="url(#veil)" d="M119 27C151 77 3 150 2 82C14 130 144 68 119 27M3 113Q61 124 126 65Q62 132 3 113"/>
+  <g fill="#fffcd9">
+    <use xlink:href="#glint" transform="translate(31 26) scale(1.22)"/>
+    <use xlink:href="#glint" transform="translate(99 82) scale(1.28)"/>
+    <use xlink:href="#glint" transform="translate(26 103) scale(.92)"/>
+    <use xlink:href="#glint" transform="translate(109 42) scale(.88)"/>
+    <circle cx="16" cy="63" r="2"/><circle cx="45" cy="34" r="2"/><circle cx="47" cy="25" r="1"/>
+    <circle cx="100" cy="106" r="1.8"/><circle cx="115" cy="80" r="1.4"/><circle cx="11" cy="19" r="1.5"/>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+{
+  "id": "sunlit.aqua-arrow.forge.v1",
+  "art_source": "host_image",
+  "skill": "generate2dsprite",
+  "route": "built-in image_gen",
+  "model": "not exposed",
+  "source": "LPC-Actions/source/skills/aqua-arrow-forge-v1",
+  "source_sha256": "16bc1be288fb1a62bc0ecdef086f644e422193a55046d2c04199d309f7d63997",
+  "terms": "AI-generated art; image provider terms apply.",
+  "frames": 6,
+  "anchor": [
+    96,
+    96
+  ],
+  "editable": "source.png, frames/*.png, prompt.txt, clips.json, pipeline-meta.json",
+  "audio": "none"
+}

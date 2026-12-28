@@ -1,0 +1,17 @@
+{
+  "id": "sunlit.earth-wall.forge.v1",
+  "art_source": "host_image",
+  "skill": "generate2dsprite",
+  "route": "built-in image_gen",
+  "model": "not exposed",
+  "source": "LPC-Actions/source/skills/earth-wall-forge-v1",
+  "source_sha256": "8683a61df3540a605ac5ab59b434dfb330adb7071432394966fd04f0e3ba9228",
+  "terms": "AI-generated art; image provider terms apply.",
+  "frames": 6,
+  "anchor": [
+    96,
+    178
+  ],
+  "editable": "source.png, frames/*.png, prompt.txt, clips.json, pipeline-meta.json",
+  "audio": "none"
+}

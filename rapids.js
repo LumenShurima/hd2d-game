@@ -27,20 +27,36 @@ async function startRapids(){
     return t;
   }
 
-  // Project the actual canopy silhouettes onto a single shadow mask.
+  // Pack sunlight and contact occlusion into one texture, including fixtures.
   const mask=document.createElement('canvas'),density=24;
   mask.width=width*density;mask.height=height*density;
   const brush=mask.getContext('2d');
-  brush.filter='blur(3px)';
+  const sx=.77,sz=.53;
+  const packed=brush.createImageData(mask.width,mask.height);
+  function storeMask(channel){
+    const data=brush.getImageData(0,0,mask.width,mask.height).data;
+    for(let i=0;i<data.length;i+=4){
+      packed.data[i+channel]=data[i+3];
+      packed.data[i+3]=255;
+    }
+    brush.resetTransform();brush.clearRect(0,0,mask.width,mask.height);
+  }
+  const footprint={oak:[.8,.43],pine:[.85,.44],barrel:[.56,.31],rock:[.68,.33],chest:[.66,.29],fence:[1.86,.18]};
+  function contact(x,z,w,h){
+    brush.setTransform(w*density,0,0,h*density,x*density,z*density);
+    const g=brush.createRadialGradient(0,0,0,0,0,1);
+    g.addColorStop(0,'#000');g.addColorStop(.52,'#000a');g.addColorStop(1,'#0000');
+    brush.fillStyle=g;brush.fillRect(-1,-1,2,2);
+  }
   for(const [name,x,z] of map.props){
-    const [u,v,w,h]=map.frames[name];
-    brush.setTransform(density/32,0,-density/32*.75,-density/32*.57,x*density/32,z*density/32);
-    brush.drawImage(atlas.image,u,v,w,h,-w/2,-h,w,h);
+    contact(x/32,z/32-.04,...footprint[name]);
   }
   const lamps=[[12.77,13.33],[16.07,13.33],[18.84,9.23],[25.28,12.38],[15.16,5.23],[3.27,17.27],[26.84,13.15]];
+  for(const [x,z] of lamps)contact(x,z,.67,.55);
   floorMap.wrapS=floorMap.wrapT=T.MirroredRepeatWrapping;
+  const shade=new T.CanvasTexture(mask);
   const terrain=new T.ShaderMaterial({
-    uniforms:{land:{value:crisp(floorMap)},shade:{value:new T.CanvasTexture(mask)},clock,focus,
+    uniforms:{land:{value:crisp(floorMap)},shade:{value:shade},clock,focus,
       size:{value:new T.Vector2(width,height)},lamps:{value:lamps.map(a=>new T.Vector2(...a))}},
     vertexShader:`
       varying vec2 world;
@@ -63,11 +79,12 @@ async function startRapids(){
         vec2 uv=vec2(world.x/size.x,1.-world.y/size.y);
         vec3 c=texture2D(land,uv).rgb;
         float t=clock;
-        float sh=texture2D(shade,uv+vec2(.002*sin(t*1.7+world.y*3.),0.)).a;
+        vec3 occlusion=texture2D(shade,uv).rgb;
+        float sh=max(occlusion.r,occlusion.b);
         float leaf=sin(world.x*1.83-world.y*1.18+t*.17)+sin(world.x*3.4+world.y*1.6-t*.23);
         float ray=smoothstep(-.25,1.7,leaf);
         vec3 sun=mix(vec3(.87,.72,.52),vec3(1.64,1.32,.84),ray);
-        vec3 light=mix(sun,vec3(.36,.46,.65),sh*.88);
+        vec3 light=mix(sun,vec3(.18,.25,.41),sh);
         float water=step(c.r*3.+.035,c.b)*step(c.g*1.12,c.b);
         if(water>.5){
           vec2 q=floor(world*32.)/32.;
@@ -81,9 +98,9 @@ async function startRapids(){
         }
         for(int i=0;i<7;i++){
           vec2 d=world-lamps[i];
-          light+=vec3(2.65,1.07,.18)*max(0.,1.-dot(d,d)*.135)/(1.+dot(d,d))*(1.+.045*sin(t*6.+float(i)));
+          light+=vec3(2.2,.93,.18)*max(0.,1.-dot(d,d)*.135)/(1.+dot(d,d))*(1.+.045*sin(t*6.+float(i)))*(1.-.62*occlusion.r);
         }
-        c*=light;
+        c*=light*(1.-.88*occlusion.g);
         float outside=length(max(abs(world-size*.5)-size*.5,vec2(0.)));
         c=mix(c,vec3(.022,.073,.065),smoothstep(0.,3.,outside));
         c=mix(c,vec3(.98,.70,.39),smoothstep(2.,15.,depth-focus)*.59);
@@ -146,7 +163,7 @@ async function startRapids(){
     bulb.position.set(x,1.44,z);bulbs.push(bulb);scene.add(bulb);
   }
   const sun=new T.DirectionalLight(0xffdfab,2.5);
-  sun.position.set(-5,8,-3);
+  sun.position.set(-sx*8,8,-sz*8);
   scene.add(sun,new T.HemisphereLight(0xfff1ce,0x7786a1,1.65));
   const flame=new T.PointLight(0xff9e38,3,4);
   scene.add(flame);
@@ -157,10 +174,34 @@ async function startRapids(){
     for(let j=0;j<16;j++){
       const a=start+(rand()-.5)*.83,b=v/32+rand()*.42-.1,h=.10+rand()*.24;
       if(!walkable(a,b))continue;
+      contact(a,b,.26,.2);
       piece(a,h*.5,b,.14,h,.16,rand()>.5?0x83a734:0x426f28,rand()*3);
       if(j%3)piece(a,h,b,.105,.075,.105,color,rand());
     }
   }
+  storeMask(1);
+  brush.fillStyle='#000';
+  brush.filter='blur(1px)';
+  for(const [matrix] of pieces){
+    const e=matrix.elements,h=e[5];
+    brush.setTransform(density,0,0,density,density*(e[12]+sx*e[13]),density*(e[14]+sz*e[13]));
+    const w=Math.hypot(e[0],e[2]),d=Math.hypot(e[8],e[10]);
+    const a=(w+h*sx)/2,b=(d+h*sz)/2;
+    brush.beginPath();brush.moveTo(-a,-b);brush.lineTo(w-a,-b);
+    brush.lineTo(a,b-d);brush.lineTo(a,b);brush.lineTo(a-w,b);
+    brush.lineTo(-a,d-b);brush.closePath();brush.fill();
+  }
+  for(const canopy of [false,true]){
+    brush.filter=canopy?'blur(2.5px)':'blur(1px)';
+    for(const [name,x,z] of map.props){
+      if((name==='oak'||name==='pine')!==canopy)continue;
+      const [u,v,w,h]=map.frames[name],k=density/32;
+      brush.setTransform(k,0,-k*sx,-k*sz,x*k,z*k);
+      brush.drawImage(atlas.image,u,v,w,h,-w/2,-h,w,h);
+    }
+    storeMask(canopy?2:0);
+  }
+  brush.putImageData(packed,0,0);shade.needsUpdate=true;
   const props=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshLambertMaterial(),pieces.length);
   pieces.forEach(([matrix,color],i)=>{props.setMatrixAt(i,matrix);props.setColorAt(i,color)});
   scene.add(props);
@@ -172,6 +213,9 @@ async function startRapids(){
 
   const hero=crisp(new T.Texture());hero.repeat.set(1/8,1/16);
   const actor=card(new T.SpriteMaterial({map:hero,alphaTest:.5,transparent:false}),2,2);
+  const loot=Armory.fieldSprite(scene,actor);
+  combat.bind(scene,actor,level.free,map.spawn.map(n=>n+.5));
+  skills=createWorldSkills({scene,camera,actor,combat,canvas,free:level.free,available:()=>!isPaused()&&!el('world').hidden});
   actor.center.y=1/64;
   const shadow=new T.Mesh(new T.CircleGeometry(1,24),new T.MeshBasicMaterial({
     color:0x111827,transparent:true,opacity:.47,depthWrite:false
@@ -183,19 +227,22 @@ async function startRapids(){
   cast.matrixAutoUpdate=false;scene.add(cast);
 
   // Focus follows the actor's depth rather than a fixed strip of the screen.
+  const cycle=Daylight.world(scene,renderer,sun,actor,motes);
   const target=new T.WebGLRenderTarget(1,1);
   target.depthTexture=new T.DepthTexture(1,1);
   const post=new T.Scene(),quad=new T.OrthographicCamera(-1,1,1,-1,0,2);
   const pixel=new T.Vector2(),lights=bulbs.map(()=>new T.Vector3());
   post.add(new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
-    uniforms:{frame:{value:target.texture},depthMap:{value:target.depthTexture},pixel:{value:pixel},focus,clock,lights:{value:lights}},
+    uniforms:{...cycle.uniforms,frame:{value:target.texture},depthMap:{value:target.depthTexture},pixel:{value:pixel},focus,clock,lights:{value:lights}},
     vertexShader:`varying vec2 st;
       void main(){st=uv;gl_Position=vec4(position.xy,0.,1.);}`,
     fragmentShader:`
       uniform sampler2D frame,depthMap;
       uniform vec2 pixel;
       uniform float focus,clock;
-      uniform vec3 lights[7];
+      uniform vec3 lights[7],tint,orb;
+      uniform float dusk;
+      uniform vec2 arc;
       varying vec2 st;
       void main(){
         float depth=32.5/(65.-texture2D(depthMap,st).r*64.5);
@@ -218,11 +265,12 @@ async function startRapids(){
           float visible=smoothstep(-1.4,-.12,depth-p.z);
           halo+=visible*(.92*exp(-d*40.)+.145*exp(-d*10.))*(1.+.06*sin(clock*6.+float(i)));
         }
-        c+=vec3(1.,.38,.04)*halo;
+        c*=mix(vec3(1.),tint,.78);
+        c+=vec3(1.,.38,.04)*halo*(1.+dusk*.52);
         vec2 q=st-.5;
-        float beam=st.x-st.y*.42;
+        float beam=st.x-(arc.x-.5)*st.y;
         float shafts=pow(.5+.5*cos(beam*35.+clock*.16),7.)*.035+pow(.5+.5*cos(beam*14.-clock*.12),4.)*.07;
-        c+=vec3(1.,.78,.44)*(shafts+.075)*(st.y*st.y)*smoothstep(.19,.8,1.-st.x)*smoothstep(-.2,3.,depth-focus);
+        c+=orb*(shafts+.075)*(1.-.8*dusk)*(st.y*st.y)*exp(-2.*abs(arc.x-st.x))*smoothstep(-.2,3.,depth-focus);
         c=mix(c,vec3(dot(c,vec3(.21,.72,.07))),.055);
         c=pow(c,vec3(1.085))*vec3(1.15,1.04,.97)+vec3(.002,.005,.013)*max(0.,1.-c.g*3.);
         c*=1.-.60*smoothstep(.09,.51,dot(q,q));
@@ -241,14 +289,23 @@ async function startRapids(){
   window.addEventListener('resize',resize);
   function render(now){
     const dt=Math.max(0,Math.min(.05,(now-prev)/1000));prev=now;
-    if(panel.open&&!dirty)return;
+    if(isPaused()&&!dirty)return;
     dirty=false;
-    if(!panel.open)update(dt,level);
+    if(!isPaused())update(dt,level);
+    const skyNow=cycle.update();
     clock.value=time;
     const frame=Math.floor(phase*[0,3.6,10,15][mode])%8;
     hero.offset.set(frame/8,1-(mode*4+face+1)/16);
     actor.position.set(x,.03,y);shadow.position.set(x,.015,y);
-    cast.matrix.set(1,.67,0,x+.64, 0,0,1,.012, 0,.53,0,y+.51, 0,0,0,1);
+    if(!isPaused())combat.render(dt);
+    loot.update(isPaused()?0:dt);
+    const index=4*(Math.floor(y*density)*mask.width+Math.floor(x*density));
+    const cover=packed.data[index+2]/255;
+    actor.material.color.setRGB(1-.33*cover,1-.23*cover,1-.085*cover);
+    cast.material.opacity=.54*(1-.8*cover)*(1-.65*skyNow.dusk);
+    cast.material.map=actor.material.map;
+    const scale=actor.scale.y/2;
+    cast.matrix.set(scale,sx*scale,0,x+sx*.96, 0,0,1,.012, 0,sz*scale,0,y+sz*.96, 0,0,0,1);
     cast.matrixWorldNeedsUpdate=true;
     camera.position.set(x,8.8,y+10.4);camera.lookAt(x,.74,y);
     camera.updateMatrixWorld();
@@ -261,7 +318,7 @@ async function startRapids(){
       const depth=32.5/(65.-(p.z*.5+.5)*64.5);
       lights[i].set(p.x*.5+.5,p.y*.5+.5,depth<1?10000:depth);
     });
-    flame.intensity=3+Math.sin(time*6)*.26;
+    flame.intensity=3+skyNow.dusk*2+Math.sin(time*6)*.26;
     for(const tree of trees){
       const dz=tree.position.z-y,dx=Math.abs(tree.position.x-x);
       const fade=dz>0&&dz<tree.scale.y*1.65&&dx<tree.scale.x*.52;
@@ -273,14 +330,19 @@ async function startRapids(){
       pos.setXYZ(i,(i*7.313+time*.23)%width,1.45+Math.sin(time*.6+i*3.7)*1.17,(i*3.762+time*.065)%height);
     }
     pos.needsUpdate=true;
+    skills.render(isPaused()?0:dt);
     renderer.setRenderTarget(target);renderer.render(scene,camera);
     renderer.setRenderTarget(null);renderer.render(post,quad);
   }
   return {
+    collect:loot.collect,
+    setSheet(sheet){hero.image=sheet;hero.needsUpdate=true;},
     play(sheet){
+      loot.collect(null);
       reset();x=map.spawn[0]+.5;y=map.spawn[1]+.5;face=mode=phase=0;
+      skills.reset(true);
       document.querySelector('#world header').lastChild.textContent=map.name;
-      hero.image=sheet;hero.needsUpdate=true;
+      this.setSheet(sheet);
       resize();prev=performance.now();renderer.setAnimationLoop(render);
     },
     stop(){reset();renderer.setAnimationLoop(null)}

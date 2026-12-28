@@ -1,0 +1,29 @@
+{
+  "id": "sunlit.lightning.forge.v2",
+  "art_source": "host_image",
+  "route": "built-in image_gen",
+  "skill": "generate2dsprite",
+  "atlas": "atlas.png",
+  "cols": 4,
+  "rows": 2,
+  "cell": 256,
+  "anchor": [
+    128,
+    244
+  ],
+  "frameMs": [
+    50,
+    50,
+    50,
+    67,
+    66,
+    84,
+    83,
+    83
+  ],
+  "impactFrame": 3,
+  "worldSize": 6.4,
+  "loop": false,
+  "provenance": "provenance.json",
+  "sha256": "49c5cc902900a8ca484eb94b9968eb7df659efe30886e8975cfaf68c3ffd9b6d"
+}

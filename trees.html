@@ -1,0 +1,18 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>햇살 숲길 · 나무 도감</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;color:#17382d;background:#f4f1e5}
+canvas{display:block;width:100%;height:100dvh;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,footer,nav,div{display:flex;align-items:center;gap:10px}
+header,footer{position:absolute;left:5%;right:5%;justify-content:space-between;pointer-events:none}
+header{top:5%}footer{bottom:5%}nav,a,button{pointer-events:auto}section{position:absolute;top:14%;left:5%;pointer-events:none}
+a,button{color:inherit;font:inherit;text-decoration:none;border-radius:6px;border:1px solid #254b3836;padding:10px 16px;background:#f7f5edcc;cursor:pointer}
+button[aria-pressed=true],a.primary{background:#174934;color:#fff9eb}
+b{font-family:serif;font-size:21px}h1{font:bold 34px serif;margin:8px 0}p{margin:6px 0;color:#52665a}small{letter-spacing:3px;font-weight:bold;color:#7b6638}
+@media(max-width:760px){footer{flex-direction:column}header{top:3%}h1{font-size:25px}section{top:11%}a,button{padding:9px 11px;font-size:14px}b{font-size:18px}footer{bottom:3%}}
+</style>
+<canvas aria-label="드래그해서 나무를 회전하세요"></canvas>
+<header><b>햇살 숲길</b><nav><button>함께</button><button>활엽수</button><button>침엽수</button></nav></header>
+<section><small><a style="color:inherit;background:none;border:0;padding:0" href="lpc-credits.html" target="_blank" rel="noopener">LPC · CC BY-SA 3.0 ↗</a></small><h1>나무 도감</h1><p>드래그로 회전 · 휠 또는 두 손가락으로 확대</p></section>
+<footer><div><button id="spin">자동 회전</button><button id="reset">초기화</button><a href="./?map=grove">숲길에서 보기 ↗</a></div><div><a class="primary" download href="assets/oak.glb">활엽수 GLB ↓</a><a class="primary" download href="assets/pine.glb">침엽수 GLB ↓</a></div></footer>
+<script src="three.min.js"></script><script src="trees.js"></script><script src="tree-view.js"></script></html>

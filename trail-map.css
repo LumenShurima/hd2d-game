@@ -1,0 +1,170 @@
+.trail-map {
+  position:relative;
+  overflow:clip;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 48% 52%,#32696c80,transparent 47%),
+    radial-gradient(ellipse at 36% 81%,#07525775,transparent 50%),
+    radial-gradient(ellipse at 80% 8%,#24486670,transparent 55%),
+    #071925;
+}
+.trail-map::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  box-shadow:inset 0 0 32px #0007;
+}
+#playerMenu .trail-map .tm-view,
+#playerMenu .trail-map .tm-view * {touch-action:none}
+.trail-map .tm-view {
+  position:absolute;
+  inset:0;
+  cursor:grab;
+  background:
+    radial-gradient(2px 2px,#ffeaaa 15%,#ffeaaa33 57%,transparent) 22px 54px/113px 97px,
+    radial-gradient(1.5px 1.5px at 28px 17px,#a3f2ff,transparent) 0 0/93px 73px,
+    radial-gradient(1px 1px at 5px 43px,#ffebcba3,transparent) 0 0/41px 57px,
+    radial-gradient(1px 1px at 12px 31px,#c5fafcab,transparent) 0 0/77px 39px;
+}
+.trail-map .tm-plane {
+  position:absolute;
+  top:50%;left:50%;
+  width:0;height:0;
+  transform-origin:0 0;
+}
+#playerMenu .trail-map .tm-plane>svg {
+  position:absolute;
+  left:0;top:0;
+  width:1px;height:1px;
+  overflow:visible;
+  pointer-events:none;
+}
+.trail-map .tm-link {
+  stroke:#63848a;
+  stroke-width:2.5;
+  vector-effect:non-scaling-stroke;
+}
+.trail-map .tm-link[data-state=near] {
+  stroke:#d3af67;
+  stroke-dasharray:3 4;
+}
+.trail-map .tm-link[data-state=known] {
+  stroke:#ffe699;
+  stroke-width:4;
+  filter:drop-shadow(0 0 5px #ffb545);
+}
+#playerMenu .trail-map .tm-node {
+  --rim:#819a9d;
+  --glow:#8cd7e6;
+  display:grid;
+  place-items:stretch;
+  position:absolute;
+  width:var(--size);height:var(--size);
+  padding:2px;
+  border:2px solid var(--rim);
+  border-radius:50%;
+  background:#0b222a;
+  color:var(--rim);
+  box-shadow:0 0 0 2px #06141e,0 2px 6px #000c;
+  transform:translate(-50%,-50%);
+}
+#playerMenu .trail-map .tm-node[data-side=combat] {--glow:#ffae6c}
+#playerMenu .trail-map .tm-node[data-side=craft] {--glow:#6bf4dc}
+#playerMenu .trail-map .tm-node[data-state=near] {
+  --rim:var(--glow);
+  box-shadow:0 0 0 2px #071622,0 0 13px -1px var(--rim);
+}
+#playerMenu .trail-map .tm-node[data-state=known] {
+  --rim:#ffe39a;
+  background:#774c20;
+  box-shadow:0 0 0 2px #75461b,0 0 0 3px #ffe093,0 0 14px #ffa934;
+}
+#playerMenu .trail-map .tm-node span {
+  pointer-events:none;
+  border-radius:50%;
+  background:radial-gradient(#30727d,#11202d);
+  background-size:cover;
+  box-shadow:inset 0 0 0 1px #fff6;
+  overflow:hidden;
+}
+#playerMenu .trail-map .tm-node span svg {width:100%;height:100%}
+#playerMenu .trail-map .tm-node[data-state=far] span {filter:saturate(.55) brightness(.64)}
+#playerMenu .trail-map .tm-node[data-state=far]:hover span {filter:none}
+#playerMenu .trail-map .tm-node:is([data-kind=root],[data-kind=keystone]) {
+  padding:5px;
+  outline:1px solid var(--rim);
+  outline-offset:4px;
+}
+.trail-map .tm-node:is([data-kind=root],[data-kind=keystone],[data-kind=bridge])::before {
+  position:absolute;
+  content:"";
+  border:1px solid var(--rim);
+  inset:2%;
+  transform:rotate(45deg);
+  z-index:-1;
+  box-shadow:inset 0 0 8px #ffe69729;
+}
+#playerMenu .trail-map .tm-node:is([aria-pressed=true],:focus-visible,:hover)::after {
+  position:absolute;
+  content:"";
+  inset:-8px;
+  border:2px solid #fff9df;
+  border-radius:50%;
+  box-shadow:0 0 10px #ffe7b2,inset 0 0 7px #ffc549;
+}
+#playerMenu .trail-map .tm-node[aria-pressed=true]::after {
+  inset:-11px;
+  background:
+    linear-gradient(#fff2b9,#fff2b9) top center/6px 5px no-repeat,
+    linear-gradient(#fff2b9,#fff2b9) bottom center/6px 5px no-repeat,
+    linear-gradient(#fff2b9,#fff2b9) left center/5px 6px no-repeat,
+    linear-gradient(#fff2b9,#fff2b9) right center/5px 6px no-repeat;
+}
+#playerMenu .trail-map .tm-drag,
+#playerMenu .trail-map .tm-drag .tm-node {cursor:grabbing}
+.trail-map .tm-node strong {
+  position:absolute;
+  top:calc(100% + 7px);
+  left:50%;
+  transform:translateX(-50%);
+  z-index:1;
+  padding:1px 7px;
+  color:#ffebc0;
+  border-radius:5px;
+  background:#061c27de;
+  font:600 15px system-ui;
+  white-space:nowrap;
+  pointer-events:none;
+}
+.trail-map .tm-overview strong {display:none}
+.trail-map .tm-tools {
+  position:absolute;
+  display:flex;
+  bottom:9px;left:9px;
+  z-index:1;
+  border:1px solid #eac58375;
+  border-radius:6px;
+  background:#051d25ef;
+  box-shadow:0 3px 14px #05121caa;
+}
+#playerMenu .trail-map .tm-tools button {
+  display:grid;
+  place-items:center;
+  width:36px;height:36px;
+  color:#ffe2a0;
+}
+#playerMenu .trail-map .tm-tools button+button {border-left:1px solid #eac58344}
+#playerMenu .trail-map .tm-tools button:is(:active,:hover,:focus-visible) {background:#f4c37135}
+#playerMenu .trail-map .tm-tools svg {
+  width:19px;height:19px;
+  fill:none;
+  stroke:currentColor;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width:1.8;
+}
+@media(max-width:360px) and (max-height:680px){
+  .trail-map .tm-tools{display:grid;grid-template-columns:repeat(2,1fr);left:4px;bottom:4px}
+  #playerMenu .trail-map .tm-tools button{width:31px;height:31px;border:0}
+}

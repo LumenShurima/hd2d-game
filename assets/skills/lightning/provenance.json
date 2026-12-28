@@ -1,0 +1,26 @@
+{
+  "id": "sunlit.lightning.forge.v2",
+  "art_source": "host_image",
+  "skill": "generate2dsprite",
+  "forge_version": "1.1.2",
+  "forge_commit": "6b4e565a14712af701d94acd13cdbbeb1633d14a",
+  "route": "built-in image_gen",
+  "model": "not exposed by host tool",
+  "source": "source.png",
+  "source_sha256": "4994d2e3c41f9f456a28a7fbd33a4efe8e2d7dedf84634ae438b52510ae54f64",
+  "source_size": [
+    1254,
+    1254
+  ],
+  "terms": "AI-generated art; image provider terms apply. Do not infer the Forge code MIT license applies to generated art.",
+  "pipeline": "native_alpha; registered; all components; Lanczos; alpha floor 4; 256px cells",
+  "anchor_px": [
+    128,
+    244
+  ],
+  "alpha_layers": "Original RGBA sheet plus eight separately editable transparent RGBA frames.",
+  "playback": "4x2 row-major, one shot; 50/50/50/67/66/84/83/83ms; contact at frame index 3 (150ms)",
+  "audio": "none",
+  "prompt": "prompt.txt",
+  "review": "../../../..//ai-work/skills/lightning-forge/review.md"
+}

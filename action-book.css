@@ -1,0 +1,116 @@
+#trailHud #work{position:relative;inset:auto;display:flex;flex-direction:column;gap:0;color:#e1f5ae;border-color:#bad889;font:9px/1 system-ui}
+#work svg{width:43%}
+#trailHud #work svg{width:21px;height:21px}
+#trailHud #work:is(:active,.active){background:#386245}
+@media(max-width:360px){#world header{display:none}}
+@media(max-width:1090px){#tips{display:none}}
+#actionBook{
+  --gold:#f7d18b;--line:#e7c58147;--pale:#fff3d2;--serif:Batang,"Songti SC",serif;
+  width:min(888px,96vw);height:min(588px,95dvh);max-width:none;max-height:none;
+  padding:18px 24px 24px;color:var(--pale);line-height:1.4;font-size:15px;
+  background:radial-gradient(ellipse at 20% 0,#234c4c,transparent 70%),linear-gradient(120deg,#0e3036,#091c24);
+  border:1px solid #e2bf77;border-radius:12px;box-shadow:0 16px 60px #0009,inset 0 0 0 4px #061a22,inset 0 0 0 5px #ddb97075;
+  overflow:hidden;word-break:keep-all
+}
+#actionBook[open]{display:flex;flex-direction:column;gap:12px}
+#actionBook::backdrop{background:#010f19aa;backdrop-filter:blur(5px)}
+#actionBook *{touch-action:manipulation;box-sizing:border-box}
+#actionBook button{font:inherit;color:inherit;cursor:pointer;border:none;background:none;padding:0}
+#actionBook button:focus-visible,#actionBook input:focus-visible{outline:2px solid #ffe5a8;outline-offset:-2px}
+#actionBook canvas{image-rendering:pixelated;pointer-events:none}
+.book-head,.book-tabs,.book-info,.book-controls,.book-scene,.book-timeline{display:flex;align-items:center;gap:10px}
+.book-head h2,.book-info h3{font-family:var(--serif);margin:0;letter-spacing:1px;color:var(--gold)}
+.book-head h2{font-size:23px}
+.book-head h2:before{content:"✧";font:22px serif;margin-right:10px}
+.book-total{color:#c6d9c7;font-size:13px;border-left:1px solid var(--line);padding-left:12px}
+#actionBook .book-close{margin-left:auto;color:var(--gold);width:36px;height:36px;font:28px/1 system-ui}
+.book-tabs{gap:0;border-block:1px solid var(--line);background:#04191e50;flex-shrink:0}
+#actionBook .book-tabs button{min-width:0;flex:1;height:42px;color:#d7e3d6;font-weight:600}
+#actionBook .book-tabs [aria-pressed=true]{color:var(--gold);background:linear-gradient(transparent,#ffd99523);box-shadow:inset 0 -2px var(--gold)}
+.book-grid{display:grid;min-height:0;flex:1;grid-template-columns:42% 1fr;grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"list view" "list controls";gap:10px 22px}
+.book-list{grid-area:list;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:8px;overflow:auto;scrollbar-width:thin;scrollbar-color:#ddbd7b #081f26;padding:2px 4px 4px 2px}
+#actionBook .book-list,#actionBook .book-list *{touch-action:pan-y}
+#actionBook .book-list button{display:flex;align-items:center;text-align:left;gap:9px;min-height:60px;background:#091f2999;border:1px solid #94b6a02b;border-radius:8px;padding:6px 9px;font-size:14px}
+#actionBook .book-list [aria-pressed=true]{border-color:#f4cb81;background:linear-gradient(115deg,#695238af,#37544f85);color:#ffe2a8;box-shadow:inset 0 0 0 2px #efd29417}
+.book-list canvas{width:32px;height:32px;filter:drop-shadow(0 2px 1px #051b23aa)}
+.book-view{grid-area:view;display:flex;flex-direction:column;min-height:0;gap:6px}
+.book-stage{position:relative;min-height:0;flex:1;display:grid;place-items:center;overflow:hidden;border-radius:9px;border:1px solid #ffe0a466;isolation:isolate;background:#163032}
+.book-stage:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(#00182b27,#051e2345),url(assets/menu.png) 12% 88%/220% auto;filter:saturate(.85) blur(.65px)}
+.book-stage:after{content:"";position:absolute;z-index:-1;bottom:32.5%;left:50%;transform:translate(-50%,50%);width:15%;height:4%;background:#08181890;filter:blur(1px);border-radius:50%}
+.book-stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center 67.5%;filter:drop-shadow(0 2px 1px #09292b55)}
+#actionBook .book-stage button,.book-direction{position:absolute;background:#081d26bf;border:1px solid #f7d38683;border-radius:50%;color:var(--pale)}
+#actionBook .book-stage button{width:36px;height:36px;font:30px/1 serif;display:grid;place-items:center;padding-bottom:4px}
+.book-stage .prev{left:10px}.book-stage .next{right:10px}
+.book-direction{top:10px;left:10px;border-radius:5px;padding:4px 10px;font-size:12px}
+#actionBook .book-stage .book-play{right:10px;top:9px;width:32px;height:32px;padding:0;font:700 14px/1 system-ui}
+.book-info{justify-content:space-between;padding-top:3px}
+.book-info h3{font-size:20px;text-align:left}
+.book-info small{font-size:12px;color:#cadccd;text-align:right;font-variant-numeric:tabular-nums}
+.book-timeline{gap:3px;min-height:22px}
+#actionBook .book-timeline button{height:24px;flex-basis:0;position:relative;min-width:0}
+.book-timeline button:before{content:"";display:block;width:100%;height:7px;background:#3a575b;border-radius:2px}
+.book-timeline button.contact:before{background:#b39559}
+.book-timeline [aria-pressed=true]:before{height:11px;background:#ffdb89!important;box-shadow:0 0 8px #e3c18051}
+.book-note{font-size:13px;line-height:1.45;color:#c7d9ce;text-align:left;min-height:2.9em}
+.book-controls{grid-area:controls;gap:9px;justify-content:flex-end}
+.book-scene{gap:5px;margin-right:auto;white-space:nowrap;cursor:pointer;color:#d5e4d0;font-size:14px}
+.book-scene[hidden]{display:none}
+.book-scene input{width:17px;height:17px;accent-color:var(--gold);margin:0}
+#actionBook .book-controls button{height:44px;padding:0 15px;border-radius:7px;border:1px solid #c1a46788;color:var(--gold);font-size:14px;white-space:nowrap}
+#actionBook .book-controls .book-use{background:linear-gradient(#ffe3a8,#ebb965);color:#223436;font-weight:700;border:1px solid #f8d693;min-width:124px}
+.book-use kbd{padding:1px 5px;margin-left:10px;font:600 12px system-ui;color:inherit;background:#fff8cd5c;border-color:#4d391940}
+@media(hover:hover){#actionBook button:hover{filter:brightness(1.25);color:#fff}#actionBook .book-list button:hover{border-color:#e1c57a9c}}
+@media(max-width:820px){
+  #actionBook{padding:12px 14px 16px}
+  .book-grid{grid-template-columns:39% 1fr;column-gap:12px}
+  #actionBook .book-list button{font-size:13px;gap:5px;padding:5px}
+  .book-list canvas{width:26px;height:26px}
+}
+@media(max-height:545px){
+  #actionBook{padding:8px 13px 13px;height:97dvh}
+  #actionBook[open]{gap:5px}
+  .book-head h2{font-size:18px}
+  #actionBook .book-close,#actionBook .book-tabs button{height:32px;font-size:14px}
+  #actionBook .book-close{font-size:23px}
+  .book-grid,.book-view{row-gap:3px}
+  .book-list{gap:5px}
+  #actionBook .book-list button{min-height:45px}
+  .book-note{display:none}
+  .book-info h3{font-size:16px}
+  .book-timeline{min-height:15px}
+  #actionBook .book-timeline button{height:16px}
+  #actionBook .book-controls button,#actionBook .book-controls .book-use{height:34px;min-width:0;padding:0 10px}
+}
+@media(max-width:655px) and (min-height:461px){
+  #actionBook{width:97vw;height:min(840px,97dvh);padding:9px 13px 14px}
+  #actionBook[open]{gap:7px}
+  .book-head h2{font-size:19px}
+  .book-head h2:before{font-size:16px;margin-right:7px}
+  .book-grid{grid-template-areas:"view" "list" "controls";grid-template-columns:100%;grid-template-rows:min(42dvh,350px) minmax(0,1fr) auto;gap:7px}
+  #actionBook .book-tabs button{height:37px;font-size:clamp(11px,3.3vw,14px)}
+  .book-note{display:none}
+  .book-view{gap:1px}
+  .book-list{padding:1px;gap:5px}
+  #actionBook .book-list button{min-height:45px;padding:4px 6px;gap:7px;font-size:13px}
+  .book-info h3{font-size:17px}
+  .book-info small{font-size:11px}
+  .book-controls{gap:6px}
+  .book-scene{font-size:12px}
+  #actionBook .book-controls button,#actionBook .book-controls .book-use{padding:0 9px;font-size:13px;height:40px;min-width:0}
+  #actionBook .book-use kbd{display:none}
+}
+@media(max-width:655px) and (max-height:460px){
+  #actionBook{font-size:13px}
+  .book-list{grid-template-columns:1fr}
+  .book-grid{grid-template-columns:32% 1fr}
+  .book-use kbd,.book-info small{display:none}
+  .book-scene{font-size:11px}
+  #actionBook .book-controls button{font-size:12px;min-width:0;padding:0 6px}
+}
+@media(max-width:450px) and (max-height:460px){
+  #actionBook .book-tabs button{font-size:10px}
+  .book-list canvas,.book-scene span{display:none}
+  #actionBook .book-list button{min-height:37px;font-size:11px}
+  .book-grid{column-gap:6px}
+  #actionBook .book-controls button,#actionBook .book-controls .book-use{padding:0 4px;font-size:11px}
+}

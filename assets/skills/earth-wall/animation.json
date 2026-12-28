@@ -1,0 +1,23 @@
+{
+  "id": "sunlit.earth-wall.forge.v1",
+  "art_source": "host_image",
+  "atlas": "atlas.png",
+  "cols": 3,
+  "rows": 2,
+  "cell": 192,
+  "anchor": [
+    96,
+    178
+  ],
+  "frameMs": [
+    67,
+    83,
+    3400,
+    100,
+    167,
+    200
+  ],
+  "impactFrame": 1,
+  "worldSize": 3.4,
+  "loop": false
+}

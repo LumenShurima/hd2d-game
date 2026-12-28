@@ -1,0 +1,17 @@
+{
+  "id": "sunlit.fireball.forge.v1",
+  "art_source": "host_image",
+  "skill": "generate2dsprite",
+  "route": "built-in image_gen",
+  "model": "not exposed",
+  "source": "LPC-Actions/source/skills/fireball-forge-v1",
+  "source_sha256": "a5f03b33471d6d58aae0a52c54cb5b1f837bb062e49a3af9144bce0b7408b3af",
+  "terms": "AI-generated art; image provider terms apply.",
+  "frames": 6,
+  "anchor": [
+    96,
+    96
+  ],
+  "editable": "source.png, frames/*.png, prompt.txt, clips.json, pipeline-meta.json",
+  "audio": "none"
+}

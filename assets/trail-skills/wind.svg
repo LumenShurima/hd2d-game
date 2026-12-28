@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="sky" cx=".64" cy=".32" r=".82">
+      <stop stop-color="#a2fff3"/><stop offset=".39" stop-color="#21c9c7"/>
+      <stop offset=".72" stop-color="#07788c"/><stop offset="1" stop-color="#103455"/>
+    </radialGradient>
+    <linearGradient id="flow" x2="1" y2="1">
+      <stop stop-color="#0cb2c4" stop-opacity=".05"/>
+      <stop offset=".5" stop-color="#2bf4de"/><stop offset="1" stop-color="#ebffc3"/>
+    </linearGradient>
+    <linearGradient id="plume" x1="0" y1="1" x2=".72" y2="0">
+      <stop stop-color="#76f8fe"/><stop offset=".44" stop-color="#f1ffec"/><stop offset="1" stop-color="#fffee0"/>
+    </linearGradient>
+    <linearGradient id="vanes" x2=".8" y2=".3">
+      <stop stop-color="#379dac"/><stop offset=".68" stop-color="#8febee"/><stop offset="1" stop-color="#e7fff3"/>
+    </linearGradient>
+    <path id="glint" d="M0-9 1.7-1.7 6 0 1.7 1.6 0 9-1.6 1.6-6 0-1.6-1.6Z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h128v128H0z"/>
+  <path fill="#c4ffe7" opacity=".19" d="M0 130Q116 91 128 13Q118 90 54 128M0 39Q45 9 59 0H26Q15 14 0 21M0 86Q58 58 100 0H86Q30 68 0 73"/>
+  <path fill="#0a4f72" opacity=".65" d="M0 105Q91 117 128 46V128H0M0 32Q23 25 51 0H0Z"/>
+  <path fill="url(#flow)" d="M87 7C20 27-8 65-1 76Q-26 36 87 7M8 113Q118 110 128 27Q143 117 8 113M75 128Q115 114 128 85V105Z"/>
+  <path fill="#c3ffed" d="M18 58Q26 37 63 19Q22 34 18 58M81 110Q112 98 128 64V68Q113 101 81 110"/>
+  <path fill="#084f68" opacity=".83" d="M35 99Q20 46 82 29L114 11Q115 90 35 99"/>
+  <path fill="url(#plume)" d="M32 95Q24 72 44 54L42 64Q51 40 71 34L61 47Q70 38 80 32Q103 21 113 9Q111 35 101 51L88 59L98 56Q90 71 71 77L77 78Q61 91 49 87L57 91Q43 97 32 95"/>
+  <path fill="url(#vanes)" d="M32 95Q81 62 113 9Q111 35 101 51L88 59L98 56Q90 71 71 77L77 78Q61 91 49 87L57 91Q43 97 32 95"/>
+  <path fill="#fff" d="M99 34 81 57 99 46 87 49M65 67 87 60 60 74M45 84 63 81 53 85M38 65 35 84 43 66 39 70M59 49 47 73 54 65M83 34 69 53 74 41"/>
+  <path fill="#117488" d="M12 113Q68 77 104 29Q65 88 16 117"/>
+  <path fill="#fffde3" d="M10 115Q87 60 112 10Q94 54 20 113L12 119Z"/>
+  <path fill="#fff" d="M0 100Q46 93 75 67Q41 102 0 102M112 15Q109 43 84 60L100 51Q112 33 112 15"/>
+  <path fill="url(#flow)" d="M0 98Q82 101 104 73Q75 106 0 103M117 8Q120 20 128 0Q120 12 117 8M0 123L32 111Q62 109 76 104Q23 123 0 128"/>
+  <g fill="#fffdda">
+    <use xlink:href="#glint" transform="translate(33 35)"/>
+    <use xlink:href="#glint" transform="translate(86 84) scale(1.2)"/>
+    <use xlink:href="#glint" transform="translate(65 108) scale(.56)"/>
+    <use xlink:href="#glint" transform="translate(13 76) scale(.65)"/>
+    <circle cx="74" cy="14" r="1.5"/><circle cx="86" cy="18" r="1"/><circle cx="106" cy="100" r="1.8"/>
+    <circle cx="20" cy="85" r="1"/><circle cx="44" cy="113" r="1.5"/>
+  </g>
+</svg>
